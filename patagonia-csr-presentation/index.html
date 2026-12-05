@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Earth Is Now Our Only Shareholder — Sustainability &amp; CSR: A Patagonia Case Study</title>
+<style>
+/* ---------- Fonts (local, bundled) ---------- */
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal}
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-900-normal.woff2) format('woff2');font-weight:900;font-style:normal}
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-300-italic.woff2) format('woff2');font-weight:300;font-style:italic}
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-900-italic.woff2) format('woff2');font-weight:900;font-style:italic}
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-300-normal.woff2) format('woff2');font-weight:300}
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'DM Mono';src:url(fonts/dm-mono-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'DM Mono';src:url(fonts/dm-mono-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Caveat';src:url(fonts/caveat-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Caveat';src:url(fonts/caveat-latin-700-normal.woff2) format('woff2');font-weight:700}
+
+/* ---------- Tokens ---------- */
+:root{
+  --forest:#0E2A22; --pine:#163B2F; --moss:#2F5E47; --sage:#9DBBA5; --sage-l:#C9DACB;
+  --paper:#F4EEE3; --bone:#EAE2D3; --sand:#D9CCB4; --ink:#15191A; --muted:#55615B;
+  --ember:#E4572E; --ember-d:#B8401C; --ochre:#E0A43A; --glacier:#A8CFDC; --glacier-d:#4E8DA3;
+}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1b1f1e}
+body{font-family:'Inter',sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-font-smoothing:antialiased}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--paper);break-after:page;page-break-after:always}
+.slide:last-of-type{break-after:auto;page-break-after:auto}
+@media screen{.slide{margin:0 auto 32px}}
+.slide.dark{background:var(--forest);color:var(--paper)}
+.slide.ember{background:var(--ember);color:var(--paper)}
+.slide.bone{background:var(--bone)}
+
+/* ---------- Chrome ---------- */
+.chrome{position:absolute;top:46px;left:110px;right:110px;display:flex;justify-content:space-between;align-items:center;font:500 16px/1 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);z-index:20}
+.dark .chrome,.ember .chrome{color:rgba(244,238,227,.7)}
+.chrome .brand{display:flex;align-items:center;gap:14px}
+.chrome .brand i{width:22px;height:22px;border:2px solid currentColor;border-radius:50%;display:inline-block;position:relative}
+.chrome .brand i:after{content:'';position:absolute;inset:4px;border:1.5px solid currentColor;border-radius:50%}
+.chrome .sec{color:var(--ember-d)}
+.dark .chrome .sec{color:var(--ochre)}
+.ember .chrome .sec{color:var(--paper)}
+.foot{position:absolute;left:110px;right:110px;bottom:40px;display:flex;justify-content:space-between;font:400 14px/1.3 'DM Mono',monospace;letter-spacing:.06em;color:var(--muted);z-index:20}
+.dark .foot,.ember .foot{color:rgba(244,238,227,.6)}
+
+/* ---------- Type ---------- */
+.kicker{font:500 18px/1.2 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ember-d)}
+.dark .kicker{color:var(--ochre)}
+.title{font:600 80px/1.02 'Fraunces',serif;letter-spacing:-.025em}
+.title em,.mega em{font-style:italic;font-weight:400;color:var(--ember-d)}
+.dark .title em,.dark .mega em{color:var(--ember)}
+.lead{font:400 27px/1.5 'Inter';color:var(--muted)}
+.dark .lead{color:rgba(244,238,227,.78)}
+.note{font:700 36px/1.05 'Caveat',cursive;color:var(--ember-d)}
+.dark .note{color:var(--ochre)}
+.mono{font-family:'DM Mono',monospace}
+.src{font:400 14px/1.35 'DM Mono',monospace;color:var(--muted);letter-spacing:.02em}
+.dark .src{color:rgba(244,238,227,.55)}
+sub{font-size:.6em;vertical-align:baseline;position:relative;top:.3em}
+
+.abs{position:absolute}
+.topo{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.z{z-index:2}
+.z:not(.abs){position:relative}
+
+/* ---------- Components ---------- */
+.stat .num{font:600 112px/0.95 'Fraunces',serif;letter-spacing:-.03em}
+.stat .lbl{font:400 23px/1.4 'Inter';margin-top:18px;color:var(--ink)}
+.dark .stat .lbl{color:rgba(244,238,227,.85)}
+.stat .src{margin-top:14px}
+.rule{height:2px;background:currentColor;opacity:.18}
+.chip{display:inline-block;font:500 15px/1 'DM Mono';letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:40px;border:1.5px solid currentColor}
+.card{background:var(--paper);border-radius:22px;padding:34px 36px}
+.bone .card{background:var(--paper)}
+#spec td{padding:6px 0;vertical-align:top}
+#spec td:first-child{font:500 14px/2.1 'DM Mono';letter-spacing:.16em;text-transform:uppercase;color:var(--muted);width:150px}
+#spec tr+tr td{border-top:1px solid rgba(21,25,26,.1)}
+ul.ticks{list-style:none}
+ul.ticks li{position:relative;padding-left:30px;margin:14px 0;font:400 22px/1.45 'Inter'}
+ul.ticks li:before{content:'';position:absolute;left:0;top:.55em;width:14px;height:2px;background:var(--ember)}
+.tag-y{font:600 15px/1 'DM Mono';letter-spacing:.12em;color:var(--ember-d)}
+</style>
+</head>
+<body>
+
+<!-- =====================================================  01 COVER -->
+<section class="slide dark" id="s-cover">
+  <svg class="topo" data-seed="11" data-freq="0.0032" data-levels="26" data-stroke="#9DBBA5" data-opacity="0.42" data-accent="17"
+       data-peaks='[[1480,420,330,2.1],[1790,860,240,1.1],[1120,980,200,0.6]]'></svg>
+  <div class="abs" style="inset:0;background:linear-gradient(90deg,#0E2A22 0%,rgba(14,42,34,.96) 34%,rgba(14,42,34,.35) 62%,rgba(14,42,34,0) 80%);z-index:1"></div>
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span>Case Study · 2026</span></div>
+
+  <div class="abs z" style="left:110px;top:200px;width:1150px">
+    <div class="kicker">A case study in Sustainability &amp; Corporate Social Responsibility</div>
+    <h1 class="mega" style="font:600 172px/0.9 'Fraunces',serif;letter-spacing:-.035em;margin-top:44px">Earth is now<br>our only<br><em>shareholder.</em></h1>
+    <p class="lead" style="margin-top:48px;max-width:880px;font-size:30px">How <b style="color:var(--paper);font-weight:600">Patagonia</b> turned responsibility from a side project into the business model itself — and what every company can learn from it.</p>
+  </div>
+
+  <div class="abs z mono" style="left:110px;bottom:56px;display:flex;gap:64px;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,238,227,.7)">
+    <span>Patagonia, Inc.</span><span>Est. 1973</span><span>Ventura, California</span>
+  </div>
+  <div class="abs z" style="right:110px;bottom:52px;text-align:right">
+    <div class="mono" style="font-size:16px;letter-spacing:.14em;color:var(--ochre)">49°16′S&nbsp;&nbsp;73°03′W</div>
+    <div class="note" style="font-size:28px;margin-top:6px;color:rgba(244,238,227,.75)">Monte Fitz Roy — Chouinard climbed it in 1968</div>
+  </div>
+</section>
+
+<!-- =====================================================  02 ROUTE / AGENDA -->
+<section class="slide" id="s-route">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">The route</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:140px;width:1100px">
+    <div class="kicker">Agenda</div>
+    <h2 class="title" style="margin-top:22px;font-size:96px">The route we'll <em>take</em></h2>
+  </div>
+  <div class="abs note" style="right:130px;top:190px;transform:rotate(-4deg);text-align:right">six stops · one big question:<br>can business be a force for good?</div>
+  <svg id="route-svg" class="abs" style="left:0;top:0" width="1920" height="1080"></svg>
+  <div id="route-labels"></div>
+</section>
+
+<!-- =====================================================  03 CONCEPTS -->
+<section class="slide" id="s-concepts">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">01 · Foundations</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:1700px">
+    <div class="kicker">01 · Foundations</div>
+    <h2 class="title" style="margin-top:20px">Two ideas that reframed what a company is <em>for</em></h2>
+  </div>
+
+  <div class="abs" style="left:110px;top:400px;width:780px">
+    <span class="chip" style="color:var(--moss)">Sustainability</span>
+    <div style="position:relative;margin-top:40px">
+      <div style="position:absolute;left:-14px;top:-70px;font:900 220px/1 'Fraunces';color:var(--ember);opacity:.9">“</div>
+      <p style="font:400 italic 44px/1.28 'Fraunces',serif;letter-spacing:-.01em;position:relative;padding-top:40px">Development that meets the needs of the present without compromising the ability of future generations to meet their own needs.</p>
+    </div>
+    <div class="rule" style="margin:38px 0 18px;width:120px;opacity:.5;background:var(--ember)"></div>
+    <div class="src" style="font-size:16px">BRUNDTLAND REPORT · <i>OUR COMMON FUTURE</i> · UNITED NATIONS, 1987</div>
+  </div>
+
+  <div class="abs" style="left:1010px;top:370px;width:800px">
+    <span class="chip" style="color:var(--moss)">The Triple Bottom Line</span>
+    <svg width="800" height="520" viewBox="0 0 800 520" style="margin-top:14px;overflow:visible">
+      <g style="mix-blend-mode:multiply">
+        <circle cx="300" cy="200" r="175" fill="#E0A43A" fill-opacity=".38"/>
+        <circle cx="500" cy="200" r="175" fill="#A8CFDC" fill-opacity=".6"/>
+        <circle cx="400" cy="360" r="175" fill="#9DBBA5" fill-opacity=".6"/>
+      </g>
+      <g fill="none" stroke="#15191A" stroke-width="2">
+        <circle cx="300" cy="200" r="175"/><circle cx="500" cy="200" r="175"/><circle cx="400" cy="360" r="175"/>
+      </g>
+      <g font-family="Fraunces" font-weight="600" font-size="40" fill="#15191A" text-anchor="middle">
+        <text x="232" y="150">People</text><text x="568" y="150">Profit</text><text x="400" y="470">Planet</text>
+      </g>
+      <g font-family="Inter" font-size="17" fill="#3c4641" text-anchor="middle">
+        <text x="232" y="178">social</text><text x="568" y="178">economic</text><text x="400" y="498">environmental</text>
+      </g>
+      <g font-family="DM Mono" font-size="14" letter-spacing="2" fill="#15191A" text-anchor="middle">
+        <text x="400" y="122">EQUITABLE</text><text x="300" y="330">BEARABLE</text><text x="500" y="330">VIABLE</text>
+      </g>
+      <circle cx="400" cy="258" r="40" fill="#E4572E"/>
+      <text x="400" y="264" text-anchor="middle" font-family="DM Mono" font-size="12" letter-spacing="1.5" fill="#F4EEE3">SUSTAIN-</text>
+      <text x="400" y="278" text-anchor="middle" font-family="DM Mono" font-size="12" letter-spacing="1.5" fill="#F4EEE3">ABLE</text>
+    </svg>
+    <p style="font:400 21px/1.45 'Inter';color:var(--muted);margin-top:6px;max-width:760px"><b style="color:var(--ink)">John Elkington, 1994:</b> judge a business on three bottom lines — not just profit, but its impact on people and the planet.</p>
+  </div>
+</section>
+
+<!-- =====================================================  04 CSR + CARROLL -->
+<section class="slide" id="s-csr">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">01 · Foundations</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:820px">
+    <div class="kicker">01 · Foundations</div>
+    <h2 class="title" style="margin-top:20px">CSR: a company's duties don't stop at <em>profit</em></h2>
+    <p class="lead" style="margin-top:34px">Corporate Social Responsibility is a company's commitment to manage its economic, social and environmental impact — and to answer to <b style="color:var(--ink)">all</b> its stakeholders, not only its shareholders.</p>
+    <div style="margin-top:44px;display:grid;gap:18px">
+      <div style="display:flex;gap:22px;align-items:baseline"><span class="mono" style="color:var(--ember-d);font-size:18px">Q1</span><span style="font:500 25px/1.35 'Inter'">Who is affected by what we do?</span></div>
+      <div style="display:flex;gap:22px;align-items:baseline"><span class="mono" style="color:var(--ember-d);font-size:18px">Q2</span><span style="font:500 25px/1.35 'Inter'">What do we owe them?</span></div>
+      <div style="display:flex;gap:22px;align-items:baseline"><span class="mono" style="color:var(--ember-d);font-size:18px">Q3</span><span style="font:500 25px/1.35 'Inter'">How do we prove we delivered it?</span></div>
+    </div>
+  </div>
+  <div class="abs" style="left:1000px;top:200px;width:820px">
+    <svg id="carroll" width="820" height="690" viewBox="0 0 820 690"></svg>
+    <div class="src" style="margin-top:6px;text-align:center">CARROLL, A. B. (1991) · “THE PYRAMID OF CORPORATE SOCIAL RESPONSIBILITY” · BUSINESS HORIZONS</div>
+  </div>
+  <div class="abs note" style="left:860px;top:760px;transform:rotate(-6deg);width:200px">profit is<br>the base…</div>
+</section>
+
+<!-- =====================================================  05 THE STAKES -->
+<section class="slide bone" id="s-stakes">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">01 · Foundations</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:1700px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div>
+      <div class="kicker">Why apparel is the perfect test</div>
+      <h2 class="title" style="margin-top:20px">Fashion has a <em>heavy</em> footprint</h2>
+    </div>
+    <p class="lead" style="width:560px;font-size:23px;margin-bottom:8px">If CSR can work in one of the most resource-hungry industries on Earth, it can work anywhere.</p>
+  </div>
+  <div class="abs" style="left:110px;right:110px;top:360px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px">
+    <div class="card stat" style="height:600px;display:flex;flex-direction:column;padding:44px 40px">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#B8401C" stroke-width="2.5"><path d="M10 44c0-8 6-14 14-14 2-8 9-14 18-14 10 0 18 8 18 18"/><path d="M8 52h48M16 58h32"/></svg>
+      <div class="num" style="margin-top:70px;font-size:128px">2–8%</div>
+      <div class="lbl">of global greenhouse-gas emissions come from the fashion industry.</div>
+      <div class="src" style="margin-top:auto">UNEP, 2023</div>
+    </div>
+    <div class="card stat" style="height:600px;display:flex;flex-direction:column;padding:44px 40px">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#B8401C" stroke-width="2.5"><path d="M32 8a24 24 0 1 1-20 11"/><path d="M8 10l4 9 9-3"/></svg>
+      <div class="num" style="margin-top:70px;font-size:128px">&lt;1%</div>
+      <div class="lbl">of the material used to make clothing is recycled into new clothing.</div>
+      <div class="src" style="margin-top:auto">ELLEN MACARTHUR FOUNDATION, 2017</div>
+    </div>
+    <div class="card stat" style="height:600px;display:flex;flex-direction:column;padding:44px 40px">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#B8401C" stroke-width="2.5"><rect x="6" y="20" width="34" height="24" rx="3"/><path d="M40 28h10l8 9v7H40z"/><circle cx="17" cy="48" r="5"/><circle cx="49" cy="48" r="5"/></svg>
+      <div class="num" style="margin-top:70px;font-size:128px;white-space:nowrap;letter-spacing:-.05em">1/sec</div>
+      <div class="lbl">One garbage truck of textiles is landfilled or burned <b>every second</b>.</div>
+      <div class="src" style="margin-top:auto">ELLEN MACARTHUR FOUNDATION, 2017</div>
+    </div>
+    <div class="card stat" style="height:600px;display:flex;flex-direction:column;padding:44px 40px">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#B8401C" stroke-width="2.5"><path d="M22 8l-14 8 5 12 6-3v31h26V25l6 3 5-12-14-8c-2 5-6 8-10 8s-8-3-10-8z"/></svg>
+      <div class="num" style="margin-top:70px;font-size:128px">−36%</div>
+      <div class="lbl">drop in how many times a garment is worn before it's thrown away (15 years).</div>
+      <div class="src" style="margin-top:auto">ELLEN MACARTHUR FOUNDATION, 2017</div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================  06 MEET PATAGONIA -->
+<section class="slide" id="s-meet">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">02 · Meet Patagonia</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:900px">
+    <div class="kicker">02 · Meet Patagonia</div>
+    <h2 class="title" style="margin-top:20px">The climber who <em>never wanted</em> to be a businessman</h2>
+    <p class="lead" style="margin-top:30px;font-size:25px">Yvon Chouinard began forging climbing gear in 1957. When he saw his own steel pitons scarring the rock he loved, he phased out his core product — an early sign of how this company makes decisions.</p>
+
+    <!-- gear tag -->
+    <div style="margin-top:44px;position:relative;background:var(--bone);border-radius:18px;padding:30px 36px 26px 84px;width:880px">
+      <div style="position:absolute;left:28px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--sand)"></div>
+      <div style="position:absolute;left:68px;top:18px;bottom:18px;border-left:2px dashed var(--sand)"></div>
+      <div class="mono" style="font-size:14px;letter-spacing:.2em;color:var(--muted);margin-bottom:14px">SPEC SHEET</div>
+      <table id="spec" style="border-collapse:collapse;width:100%;font:400 21px/1.35 'Inter'">
+        <tr><td>Founded</td><td>1973 · Ventura, California</td></tr>
+        <tr><td>Founder</td><td>Yvon Chouinard — climber, surfer, blacksmith</td></tr>
+        <tr><td>Revenue</td><td>≈ $1.5 billion a year (2022 estimate)</td></tr>
+        <tr><td>Legal form</td><td>Certified B Corp (2011) · California benefit corporation (2012)</td></tr>
+        <tr><td>Owners</td><td>Patagonia Purpose Trust + Holdfast Collective (since 2022)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="abs" style="left:1100px;top:130px;width:710px;height:860px;background:var(--forest);border-radius:28px;overflow:hidden;color:var(--paper)">
+    <svg class="topo" data-seed="5" data-freq="0.006" data-levels="16" data-stroke="#9DBBA5" data-opacity="0.28" data-w="710" data-h="860" data-peaks='[[560,170,220,1.4]]'></svg>
+    <div class="z" style="padding:58px 56px">
+      <div class="kicker" style="color:var(--ochre)">Mission statement · since 2018</div>
+      <p style="font:600 66px/1.02 'Fraunces';letter-spacing:-.02em;margin-top:26px">“We’re in business to save our <em style="font-style:italic;font-weight:400;color:var(--ember)">home planet.</em>”</p>
+      <div class="mono" style="font-size:15px;letter-spacing:.2em;margin:54px 0 18px;color:rgba(244,238,227,.6)">CORE VALUES</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div style="border:1.5px solid rgba(244,238,227,.3);border-radius:14px;padding:18px 20px;font:500 22px/1.25 'Inter'"><span class="mono" style="color:var(--ochre);font-size:14px">01</span><br>Build the best product</div>
+        <div style="border:1.5px solid rgba(244,238,227,.3);border-radius:14px;padding:18px 20px;font:500 22px/1.25 'Inter'"><span class="mono" style="color:var(--ochre);font-size:14px">02</span><br>Cause no unnecessary harm</div>
+        <div style="border:1.5px solid rgba(244,238,227,.3);border-radius:14px;padding:18px 20px;font:500 22px/1.25 'Inter'"><span class="mono" style="color:var(--ochre);font-size:14px">03</span><br>Use business to protect nature</div>
+        <div style="border:1.5px solid rgba(244,238,227,.3);border-radius:14px;padding:18px 20px;font:500 22px/1.25 'Inter'"><span class="mono" style="color:var(--ochre);font-size:14px">04</span><br>Not bound by convention</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================  07 TIMELINE -->
+<section class="slide dark" id="s-timeline">
+  <svg class="topo" data-seed="23" data-freq="0.0028" data-levels="18" data-stroke="#9DBBA5" data-opacity="0.13"></svg>
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">02 · Meet Patagonia</span><span class="pg"></span></div>
+  <div class="abs z" style="left:110px;top:130px;width:1700px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="kicker">Timeline · 1957 → 2025</div>
+    <h2 class="title" style="margin-top:20px">Fifty years of <em>firsts</em></h2></div>
+    <div class="note" style="transform:rotate(-3deg);margin-bottom:10px">each step raised the bar<br>for the whole industry ↓</div>
+  </div>
+  <svg id="tl-svg" class="abs z" style="left:0;top:0" width="1920" height="1080"></svg>
+  <div id="tl-labels" class="abs z" style="inset:0"></div>
+</section>
+
+<!-- =====================================================  08 CARROLL APPLIED -->
+<section class="slide" id="s-flip">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">03 · CSR in action</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:1700px">
+    <div class="kicker">03 · CSR in action — Carroll's pyramid, applied</div>
+    <h2 class="title" style="margin-top:20px">Patagonia turns the pyramid <em>upside down</em></h2>
+  </div>
+  <!-- mini pyramids -->
+  <div class="abs" style="left:110px;top:380px;width:520px">
+    <svg width="520" height="470" viewBox="0 0 520 470">
+      <g transform="translate(10,20)">
+        <text x="105" y="0" text-anchor="middle" font-family="DM Mono" font-size="14" letter-spacing="2" fill="#55615B">CLASSIC</text>
+        <path d="M105 30 L190 330 L20 330 Z" fill="none" stroke="#15191A" stroke-width="2"/>
+        <path d="M20 330 L190 330 L169 255 L41 255 Z" fill="#15191A"/>
+        <text x="105" y="300" text-anchor="middle" font-family="Inter" font-weight="600" font-size="17" fill="#F4EEE3">PROFIT</text>
+        <path d="M105 30 L126 105 L84 105 Z" fill="#E0A43A"/>
+        <text x="105" y="365" text-anchor="middle" font-family="Inter" font-size="17" fill="#55615B">giving sits on top</text>
+        <text x="105" y="388" text-anchor="middle" font-family="Inter" font-size="17" fill="#55615B">— if profit allows</text>
+      </g>
+      <g transform="translate(280,20)">
+        <text x="115" y="0" text-anchor="middle" font-family="DM Mono" font-size="14" letter-spacing="2" fill="#B8401C">PATAGONIA</text>
+        <path d="M20 30 L210 30 L115 330 Z" fill="none" stroke="#15191A" stroke-width="2"/>
+        <path d="M20 30 L210 30 L186 105 L44 105 Z" fill="#E4572E"/>
+        <text x="115" y="74" text-anchor="middle" font-family="Inter" font-weight="600" font-size="17" fill="#F4EEE3">PURPOSE</text>
+        <path d="M115 330 L92 258 L138 258 Z" fill="#15191A"/>
+        <text x="115" y="365" text-anchor="middle" font-family="Inter" font-size="17" fill="#55615B">profit is the tool</text>
+        <text x="115" y="388" text-anchor="middle" font-family="Inter" font-size="17" fill="#55615B">— not the goal</text>
+      </g>
+      <path d="M190 160 C 230 120, 260 120, 290 150" fill="none" stroke="#B8401C" stroke-width="2.5" marker-end="url(#arrowE)"/>
+    </svg>
+    <div class="note" style="margin-top:8px;transform:rotate(-3deg)">“Every dollar not reinvested<br>goes to fight the climate crisis.”</div>
+  </div>
+  <!-- evidence table -->
+  <div class="abs" style="left:700px;top:370px;width:1110px" id="flip-rows"></div>
+</section>
+
+<!-- =====================================================  09 TRIPLE BOTTOM LINE APPLIED -->
+<section class="slide bone" id="s-tbl">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">03 · CSR in action</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:1700px">
+    <div class="kicker">03 · CSR in action — the Triple Bottom Line, applied</div>
+    <h2 class="title" style="margin-top:20px">People, planet <em>and</em> profit — with receipts</h2>
+  </div>
+  <div class="abs" style="left:110px;right:110px;top:370px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">
+    <div class="card" style="height:600px;border-top:10px solid var(--ochre);padding-top:30px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 40px 'Fraunces'">People</span><span class="chip" style="color:var(--muted);font-size:13px">Social</span></div>
+      <div class="stat" style="margin-top:28px"><div class="num" style="font-size:96px">1983</div><div class="lbl" style="font-size:20px;margin-top:10px">on-site child care opens at Patagonia's HQ — decades ahead of most of corporate America.</div></div>
+      <div class="rule" style="margin:24px 0 6px"></div>
+      <ul class="ticks" style="margin-top:8px">
+        <li>Fair Trade Certified™ sewing since 2014 — premiums paid straight to factory workers</li>
+        <li>Migrant-worker standards for suppliers (2014)</li>
+        <li>“Let My People Go Surfing”: flexible hours</li>
+      </ul>
+    </div>
+    <div class="card" style="height:600px;border-top:10px solid var(--moss);padding-top:30px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 40px 'Fraunces'">Planet</span><span class="chip" style="color:var(--muted);font-size:13px">Environmental</span></div>
+      <div class="stat" style="margin-top:28px"><div class="num" style="font-size:96px">84%</div><div class="lbl" style="font-size:20px;margin-top:10px">of fabrics &amp; trims made from “preferred” (recycled, organic, certified) materials — FY25.</div></div>
+      <div class="rule" style="margin:24px 0 6px"></div>
+      <ul class="ticks" style="margin-top:8px">
+        <li>Fleece from recycled plastic bottles since 1993</li>
+        <li>100% organic cotton since 1996</li>
+        <li>From Spring 2025, every new style made without intentionally added PFAS</li>
+      </ul>
+    </div>
+    <div class="card" style="height:600px;border-top:10px solid var(--glacier-d);padding-top:30px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 40px 'Fraunces'">Profit</span><span class="chip" style="color:var(--muted);font-size:13px">Economic</span></div>
+      <div class="stat" style="margin-top:28px"><div class="num" style="font-size:96px">≈$1.5B</div><div class="lbl" style="font-size:20px;margin-top:10px">annual revenue (2022 est.) — proof that responsibility and commercial success can co-exist.</div></div>
+      <div class="rule" style="margin:24px 0 6px"></div>
+      <ul class="ticks" style="margin-top:8px">
+        <li>Premium prices backed by the Ironclad Guarantee</li>
+        <li>Fierce customer loyalty and free “earned” media</li>
+        <li>Private ownership = long-term decisions, no quarterly pressure</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================  10 DON'T BUY THIS JACKET -->
+<section class="slide ember" id="s-jacket">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">03 · CSR in action</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:140px;width:1000px">
+    <div class="mono" style="font-size:18px;letter-spacing:.2em;color:rgba(244,238,227,.85)">BLACK FRIDAY · 25 NOV 2011 · FULL PAGE · THE NEW YORK TIMES</div>
+    <h2 style="font:900 196px/0.86 'Fraunces';letter-spacing:-.04em;margin-top:38px;color:var(--paper)">Don’t<br>buy this<br><span style="font-style:italic;font-weight:400;color:var(--forest)">jacket.</span></h2>
+    <p style="font:400 27px/1.45 'Inter';margin-top:42px;width:860px;color:rgba(244,238,227,.95)">On the biggest shopping day of the year, Patagonia told customers <b>not</b> to buy its best-selling R2® fleece — and spelled out exactly what it cost the planet to make.</p>
+  </div>
+  <div class="abs" style="left:110px;bottom:84px;width:930px;border-top:2px solid rgba(244,238,227,.4);padding-top:22px;display:flex;gap:30px">
+    <div style="font:600 60px/1 'Fraunces';color:var(--forest);white-space:nowrap">+⅓</div>
+    <div style="font:400 20px/1.45 'Inter'">2012 sales rose almost a third, to <b>$543M</b> (Bloomberg). Paradox? Patagonia's Vincent Stanley credits a strong outdoor market, not the ad.</div>
+  </div>
+  <!-- jacket drawing -->
+  <svg class="abs" style="left:1170px;top:170px" width="660" height="800" viewBox="0 0 660 800">
+    <defs><marker id="arrowP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#F4EEE3" stroke-width="2"/></marker></defs>
+    <g transform="translate(150,140) scale(1.05)" fill="none" stroke="#F4EEE3" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M150 40 L150 12 Q200 2 250 12 L250 40" fill="rgba(14,42,34,.18)"/>
+      <path d="M150 40 L95 62 Q70 72 62 100 L20 330 Q16 350 34 356 L70 362 Q84 362 86 346 L108 190 L106 430 Q106 445 122 445 L278 445 Q294 445 294 430 L292 190 L314 346 Q316 362 330 362 L366 356 Q384 350 380 330 L338 100 Q330 72 305 62 L250 40 Q200 58 150 40 Z" fill="rgba(14,42,34,.18)"/>
+      <path d="M200 10 L200 445"/>
+      <path d="M200 52 L200 445" stroke-dasharray="3 7" stroke-width="5" opacity=".6"/>
+      <path d="M222 118 L268 110"/>
+      <path d="M106 412 L294 412"/>
+      <path d="M26 318 L80 326 M374 318 L320 326"/>
+      <path d="M108 190 Q112 150 102 118 M292 190 Q288 150 298 118" opacity=".6"/>
+    </g>
+    <g font-family="Caveat" font-weight="700" fill="#F4EEE3">
+      <text x="0" y="60" font-size="40">135 litres of water</text>
+      <text x="0" y="96" font-size="30" opacity=".85">= daily drinking water for 45 people</text>
+      <path d="M180 112 C 230 150, 250 190, 270 230" fill="none" stroke="#F4EEE3" stroke-width="2.5" marker-end="url(#arrowP)"/>
+      <text x="400" y="700" font-size="40">≈ 20 lb CO</text><text x="562" y="708" font-size="26">2</text>
+      <text x="400" y="736" font-size="30" opacity=".85">24× its own weight</text>
+      <path d="M470 660 C 480 630, 470 600, 455 575" fill="none" stroke="#F4EEE3" stroke-width="2.5" marker-end="url(#arrowP)"/>
+      <text x="10" y="700" font-size="40">⅔ of its weight</text>
+      <text x="10" y="736" font-size="30" opacity=".85">left behind as waste</text>
+      <path d="M150 660 C 160 630, 175 610, 200 600" fill="none" stroke="#F4EEE3" stroke-width="2.5" marker-end="url(#arrowP)"/>
+    </g>
+  </svg>
+</section>
+
+<!-- =====================================================  11 CIRCULAR -->
+<section class="slide" id="s-circular">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">04 · The circular model</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:700px">
+    <div class="kicker">04 · The circular model</div>
+    <h2 class="title" style="margin-top:20px">The most sustainable jacket is the one you <em>already own</em></h2>
+    <p class="lead" style="margin-top:32px;font-size:24px">Through <b style="color:var(--ink)">Worn Wear</b> and the Common Threads pledge, Patagonia designs products to stay in use for as long as possible — and takes responsibility for them after the sale.</p>
+    <div style="margin-top:44px;display:flex;gap:44px">
+      <div class="stat"><div class="num" style="font-size:84px">≈50k</div><div class="lbl" style="font-size:19px;margin-top:10px;width:250px">garment repairs a year at its Reno, Nevada repair centre (FY2017)</div></div>
+      <div class="stat"><div class="num" style="font-size:84px">∞</div><div class="lbl" style="font-size:19px;margin-top:10px;width:250px">Ironclad Guarantee: repair, replace or refund if it fails</div></div>
+    </div>
+  </div>
+  <svg id="loop" class="abs" style="left:820px;top:140px" width="1000" height="900" viewBox="0 0 1000 900"></svg>
+</section>
+
+<!-- =====================================================  12 ACTIVISM -->
+<section class="slide dark" id="s-activism">
+  <svg class="topo" data-seed="41" data-freq="0.0035" data-levels="16" data-stroke="#9DBBA5" data-opacity="0.12"></svg>
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">03 · CSR in action</span><span class="pg"></span></div>
+  <div class="abs z" style="left:110px;top:130px;width:1700px">
+    <div class="kicker">03 · CSR in action — value 03</div>
+    <h2 class="title" style="margin-top:20px">“Use business to <em>protect nature</em>”</h2>
+  </div>
+  <div class="abs z" style="left:110px;right:110px;top:370px;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:0">
+    <div class="stat" style="padding-right:40px"><div class="num" style="color:var(--paper)">$240M+</div><div class="lbl">in environmental grants since the company's founding — mostly via 1% of sales, pledged every year since 1985.</div><div class="src">PATAGONIA PROGRESS REPORT, FY25</div></div>
+    <div class="stat" style="padding:0 34px;border-left:1.5px solid rgba(244,238,227,.2)"><div class="num">824</div><div class="lbl">nonprofits funded through 1% for the Planet in FY25 alone.</div><div class="src">PATAGONIA, FY25</div></div>
+    <div class="stat" style="padding:0 34px;border-left:1.5px solid rgba(244,238,227,.2)"><div class="num">$10M</div><div class="lbl">100% of Black Friday 2016 global sales, given to grassroots groups.</div><div class="src">PATAGONIA, 2016</div></div>
+    <div class="stat" style="padding:0 0 0 34px;border-left:1.5px solid rgba(244,238,227,.2)"><div class="num">$10M</div><div class="lbl">saved from the 2017 U.S. tax cut — donated to climate groups in 2018.</div><div class="src">PATAGONIA, 2018</div></div>
+  </div>
+  <div class="abs z" style="left:110px;right:110px;top:770px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+    <div style="border:1.5px solid rgba(244,238,227,.25);border-radius:18px;padding:24px 26px"><div class="tag-y" style="color:var(--ochre)">2002</div><div style="font:600 24px/1.2 'Fraunces';margin-top:10px">Co-founds 1% for the Planet</div><div style="font:400 17px/1.4 'Inter';margin-top:8px;opacity:.75">Turns its own pledge into a global movement of businesses.</div></div>
+    <div style="border:1.5px solid rgba(244,238,227,.25);border-radius:18px;padding:24px 26px"><div class="tag-y" style="color:var(--ochre)">2013</div><div style="font:600 24px/1.2 'Fraunces';margin-top:10px">Tin Shed Ventures</div><div style="font:400 17px/1.4 'Inter';margin-top:8px;opacity:.75">Invests in start-ups solving environmental problems.</div></div>
+    <div style="border:1.5px solid rgba(244,238,227,.25);border-radius:18px;padding:24px 26px"><div class="tag-y" style="color:var(--ochre)">2017</div><div style="font:600 24px/1.2 'Fraunces';margin-top:10px">“The President Stole Your Land”</div><div style="font:400 17px/1.4 'Inter';margin-top:8px;opacity:.75">Sues the U.S. government over cuts to Bears Ears National Monument.</div></div>
+    <div style="border:1.5px solid rgba(244,238,227,.25);border-radius:18px;padding:24px 26px"><div class="tag-y" style="color:var(--ochre)">2018</div><div style="font:600 24px/1.2 'Fraunces';margin-top:10px">Patagonia Action Works</div><div style="font:400 17px/1.4 'Inter';margin-top:8px;opacity:.75">Connects customers with local activist groups near them.</div></div>
+  </div>
+</section>
+
+<!-- =====================================================  13 QUOTE: GOING PURPOSE -->
+<section class="slide dark" id="s-purpose">
+  <svg class="topo" data-seed="77" data-freq="0.0026" data-levels="24" data-stroke="#9DBBA5" data-opacity="0.32" data-accent="15"
+       data-peaks='[[1560,300,300,1.6],[300,900,260,1.0]]'></svg>
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse 70% 60% at 42% 52%,rgba(14,42,34,.97) 0%,rgba(14,42,34,.85) 50%,rgba(14,42,34,.3) 100%);z-index:1"></div>
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">05 · Radical ownership</span><span class="pg"></span></div>
+  <div class="abs z" style="left:110px;top:220px;width:1500px">
+    <div class="kicker">05 · Radical ownership · 14 September 2022</div>
+    <p style="font:400 italic 118px/1.0 'Fraunces';letter-spacing:-.03em;margin-top:50px">Instead of “going public,” you could say we’re “going <span style="font-weight:900;color:var(--ember)">purpose</span>.”</p>
+    <div style="display:flex;align-items:center;gap:22px;margin-top:60px">
+      <div style="width:80px;height:2px;background:var(--ember)"></div>
+      <div style="font:500 24px/1.3 'Inter'">Yvon Chouinard <span style="opacity:.6;font-weight:400">· founder, in his letter giving the company away</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================  14 OWNERSHIP STRUCTURE -->
+<section class="slide" id="s-owner">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">05 · Radical ownership</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:1700px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="kicker">05 · Radical ownership — how it works</div>
+    <h2 class="title" style="margin-top:20px">Giving away a <em>$3 billion</em> company</h2></div>
+    <p class="lead" style="width:560px;font-size:22px;margin-bottom:6px">The Chouinard family didn't sell or go public. They transferred ownership so that profits flow to the planet — permanently.</p>
+  </div>
+  <svg id="own-svg" class="abs" style="left:0;top:0;z-index:1;pointer-events:none" width="1920" height="1080"></svg>
+  <!-- boxes -->
+  <div class="abs" style="left:110px;top:430px;width:400px;height:300px;border:2px dashed var(--sand);border-radius:22px;padding:32px">
+    <div class="tag-y" style="color:var(--muted)">BEFORE · 1973 – 2022</div>
+    <div style="font:600 38px/1.1 'Fraunces';margin-top:16px">The Chouinard family</div>
+    <div style="font:400 20px/1.45 'Inter';color:var(--muted);margin-top:14px">Owned the company. Chose not to sell it or take it public — either would have risked its values.</div>
+  </div>
+  <div class="abs" style="left:700px;top:370px;width:520px;height:205px;background:var(--forest);color:var(--paper);border-radius:22px;padding:28px 32px;z-index:2">
+    <div style="display:flex;justify-content:space-between"><span class="tag-y" style="color:var(--ochre)">2% OF SHARES · ALL VOTING STOCK</span></div>
+    <div style="font:600 34px/1.1 'Fraunces';margin-top:12px">Patagonia Purpose Trust</div>
+    <div style="font:400 19px/1.4 'Inter';opacity:.8;margin-top:10px">Guards the company's values and mission; the family helps guide it.</div>
+  </div>
+  <div class="abs" style="left:700px;top:600px;width:520px;height:205px;background:var(--ember);color:var(--paper);border-radius:22px;padding:28px 32px;z-index:2">
+    <div class="tag-y" style="color:var(--paper);opacity:.9">98% OF SHARES · ALL NON-VOTING STOCK</div>
+    <div style="font:600 34px/1.1 'Fraunces';margin-top:12px">Holdfast Collective</div>
+    <div style="font:400 19px/1.4 'Inter';opacity:.92;margin-top:10px">A nonprofit that uses every dividend to fight the environmental crisis and protect nature.</div>
+  </div>
+  <div class="abs" style="left:1410px;top:430px;width:400px;height:300px;background:var(--bone);border-radius:22px;padding:32px;z-index:2">
+    <div class="tag-y">OPERATING COMPANY</div>
+    <div style="font:600 38px/1.1 'Fraunces';margin-top:16px">Patagonia, Inc.</div>
+    <div style="font:400 20px/1.45 'Inter';color:var(--muted);margin-top:14px">Still a B Corp. Reinvests what the business needs — profit left over is paid out as a dividend to Holdfast.</div>
+  </div>
+  <!-- bottom stats -->
+  <div class="abs" style="left:110px;right:110px;top:860px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;align-items:end">
+    <div>
+      <div class="mono" style="font-size:14px;letter-spacing:.16em;color:var(--muted);margin-bottom:10px">WHO HOLDS THE SHARES</div>
+      <div style="display:flex;height:40px;gap:3px">
+        <div style="width:2%;min-width:18px;background:var(--forest);border-radius:6px 0 0 6px"></div>
+        <div style="flex:1;background:var(--ember);border-radius:0 6px 6px 0;display:flex;align-items:center;padding-left:16px;color:var(--paper);font:600 17px 'Inter'">98% Holdfast Collective — economic value</div>
+      </div>
+      <div style="font:500 16px 'Inter';color:var(--muted);margin-top:8px">◀ 2% Purpose Trust — all the votes</div>
+    </div>
+    <div class="stat"><div class="num" style="font-size:64px">≈$100M</div><div class="lbl" style="font-size:18px;margin-top:8px">expected yearly dividend to Holdfast (Patagonia, 2022)</div></div>
+    <div class="stat"><div class="num" style="font-size:64px">$71M</div><div class="lbl" style="font-size:18px;margin-top:8px">granted by Holdfast, Sept 2022 – Feb 2024 (NYT / Inside Philanthropy)</div></div>
+  </div>
+</section>
+
+<!-- =====================================================  15 STAKEHOLDERS -->
+<section class="slide bone" id="s-stake">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">03 · CSR in action</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:560px">
+    <div class="kicker">Stakeholder theory · Freeman, 1984</div>
+    <h2 class="title" style="margin-top:20px;font-size:74px">Everyone with a stake gets a <em>seat</em></h2>
+    <p class="lead" style="margin-top:30px;font-size:23px">Freeman argued firms should create value for everyone affected by them — not only shareholders. Patagonia goes a step further: its shareholder <i>is</i> the planet.</p>
+    <div class="note" style="margin-top:40px;transform:rotate(-3deg)">→ the circle has no<br>“outside” anymore</div>
+  </div>
+  <svg id="stake-svg" class="abs" style="left:0;top:0" width="1920" height="1080"></svg>
+  <div id="stake-cards"></div>
+</section>
+
+<!-- =====================================================  16 SDGs -->
+<section class="slide" id="s-sdg">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">03 · CSR in action</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:1700px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="kicker">Mapping to the UN Sustainable Development Goals</div>
+    <h2 class="title" style="margin-top:20px">Where Patagonia moves the <em>global goals</em></h2></div>
+    <p class="lead" style="width:520px;font-size:22px;margin-bottom:6px">Six of the 17 SDGs (2015) where its actions are most direct.</p>
+  </div>
+  <div id="sdg-grid" class="abs" style="left:110px;right:110px;top:390px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px"></div>
+</section>
+
+<!-- =====================================================  17 CRITICAL LENS -->
+<section class="slide dark" id="s-critical">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">06 · Critical lens</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:1700px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="kicker">06 · Critical lens</div>
+    <h2 class="title" style="margin-top:20px">Not a flawless <em>climb</em></h2></div>
+    <div class="note" style="transform:rotate(-3deg);margin-bottom:6px;text-align:right">Patagonia's own verdict (2025):<br>“still a work in progress”</div>
+  </div>
+  <div id="crit-grid" class="abs" style="left:110px;right:110px;top:350px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px"></div>
+</section>
+
+<!-- =====================================================  18 GOALS VS RESULTS -->
+<section class="slide" id="s-results">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">06 · Critical lens</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:1700px">
+    <div class="kicker">06 · Critical lens — the numbers</div>
+    <h2 class="title" style="margin-top:20px">2025 report card: goals vs. <em>results</em></h2>
+  </div>
+  <div class="abs" style="left:110px;top:370px;width:1000px">
+    <div class="mono" style="font-size:15px;letter-spacing:.16em;color:var(--muted)">FY25 TARGETS · ACHIEVED vs. GOAL</div>
+    <div id="bullets" style="margin-top:26px"></div>
+    <div style="display:flex;gap:30px;margin-top:20px;font:500 17px 'Inter';color:var(--muted)">
+      <span style="display:flex;align-items:center;gap:10px"><i style="width:28px;height:14px;background:var(--moss);border-radius:3px;display:inline-block"></i>Achieved</span>
+      <span style="display:flex;align-items:center;gap:10px"><i style="width:3px;height:22px;background:var(--ink);display:inline-block"></i>Goal</span>
+      <span style="display:flex;align-items:center;gap:10px"><i style="width:28px;height:14px;background:var(--bone);border-radius:3px;display:inline-block"></i>Gap</span>
+    </div>
+  </div>
+  <div class="abs" style="left:1210px;top:370px;width:600px;height:620px;background:var(--forest);border-radius:26px;color:var(--paper);padding:40px 44px">
+    <div class="mono" style="font-size:15px;letter-spacing:.16em;color:var(--ochre)">WHERE THE CARBON IS · FY25</div>
+    <div style="display:flex;height:64px;margin-top:26px;gap:3px">
+      <div style="width:95%;background:var(--ember);border-radius:8px 0 0 8px;display:flex;align-items:center;padding-left:18px;font:600 22px 'Inter'">95% supply chain</div>
+      <div style="flex:1;background:var(--sage);border-radius:0 8px 8px 0"></div>
+    </div>
+    <div style="font:400 17px 'Inter';opacity:.7;margin-top:10px;text-align:right">5% own operations &amp; other ▲</div>
+    <div class="rule" style="margin:34px 0;background:var(--paper)"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+      <div class="stat"><div class="num" style="font-size:76px">≈+19%</div><div class="lbl" style="font-size:19px;margin-top:10px;color:rgba(244,238,227,.85)">emissions vs. the 2017 baseline</div></div>
+      <div class="stat"><div class="num" style="font-size:76px">2040</div><div class="lbl" style="font-size:19px;margin-top:10px;color:rgba(244,238,227,.85)">new net-zero target — needs ≈10% cuts every year</div></div>
+    </div>
+    <div class="src" style="margin-top:34px">FY25 EMISSIONS NOT YET THIRD-PARTY ASSURED. SOURCES: PATAGONIA FY25 IMPACT REPORT VIA TRELLIS &amp; FASHIONUNITED, 2025.</div>
+  </div>
+</section>
+
+<!-- =====================================================  19 LESSONS -->
+<section class="slide bone" id="s-lessons">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">06 · Lessons</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:1700px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="kicker">06 · Lessons for any business</div>
+    <h2 class="title" style="margin-top:20px">What the rest of us can <em>borrow</em></h2></div>
+  </div>
+  <div id="lesson-grid" class="abs" style="left:110px;right:110px;top:370px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px"></div>
+</section>
+
+<!-- =====================================================  20 DISCUSSION -->
+<section class="slide" id="s-discuss">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">Discussion</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:620px">
+    <div class="kicker">Over to you</div>
+    <h2 class="title" style="margin-top:20px;font-size:104px">Let's <em>debate</em></h2>
+    <div class="note" style="margin-top:40px;transform:rotate(-4deg)">no right answers —<br>only better arguments</div>
+  </div>
+  <div id="q-list" class="abs" style="left:820px;top:150px;width:990px"></div>
+</section>
+
+<!-- =====================================================  21 CLOSING -->
+<section class="slide dark" id="s-close">
+  <svg class="topo" data-seed="101" data-freq="0.003" data-levels="28" data-stroke="#9DBBA5" data-opacity="0.38" data-accent="19"
+       data-peaks='[[960,560,420,2.4]]'></svg>
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse 58% 46% at 50% 50%,rgba(14,42,34,.98) 0%,rgba(14,42,34,.9) 55%,rgba(14,42,34,.25) 100%);z-index:1"></div>
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">The summit</span><span class="pg"></span></div>
+  <div class="abs z" style="left:0;right:0;top:290px;text-align:center">
+    <p style="font:400 italic 100px/1.02 'Fraunces';letter-spacing:-.03em;width:1500px;margin:0 auto">“There is no business to be done on a <span style="font-weight:900;color:var(--ember)">dead planet.</span>”</p>
+    <div style="font:500 23px 'Inter';margin-top:44px;opacity:.75">David Brower · environmentalist — a line Yvon Chouinard often quotes</div>
+    <div style="display:flex;justify-content:center;gap:28px;margin-top:84px">
+      <span style="font:600 54px 'Fraunces'">Thank you.</span>
+      <span style="font:400 italic 54px 'Fraunces';color:var(--ochre)">Questions?</span>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================  22 REFERENCES -->
+<section class="slide" id="s-refs">
+  <div class="chrome"><span class="brand"><i></i>CSR Field Notes</span><span class="sec">References</span><span class="pg"></span></div>
+  <div class="abs" style="left:110px;top:130px;width:1700px">
+    <div class="kicker">Sources</div>
+    <h2 class="title" style="margin-top:20px;font-size:72px">References</h2>
+  </div>
+  <div id="refs" class="abs" style="left:110px;right:110px;top:330px;columns:2;column-gap:80px;font:400 21px/1.45 'Inter';color:#2b3330"></div>
+</section>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="arrowE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#B8401C" stroke-width="2"/></marker>
+    <marker id="arrowI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#15191A" stroke-width="2"/></marker>
+    <marker id="arrowM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#2F5E47" stroke-width="2"/></marker>
+  </defs>
+</svg>
+
+<script src="vendor/d3.min.js"></script>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
+const html=(s)=>{const t=document.createElement('template');t.innerHTML=s.trim();return t.content.firstChild};
+
+/* ---------- page numbers ---------- */
+const slides=[...document.querySelectorAll('.slide')];
+slides.forEach((s,i)=>{const p=s.querySelector('.pg');if(p)p.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')});
+
+/* ---------- topographic contours (seeded Perlin fbm + d3.contours) ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function perlin(seed){
+  const r=mulberry32(seed),p=[...Array(256).keys()];
+  for(let i=255;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+  const P=new Uint8Array(512);for(let i=0;i<512;i++)P[i]=p[i&255];
+  const g=(h,x,y)=>{switch(h&7){case 0:return x+y;case 1:return -x+y;case 2:return x-y;case 3:return -x-y;case 4:return x;case 5:return -x;case 6:return y;default:return -y}};
+  const f=t=>t*t*t*(t*(t*6-15)+10),L=(a,b,t)=>a+t*(b-a);
+  return (x,y)=>{const X=Math.floor(x)&255,Y=Math.floor(y)&255;x-=Math.floor(x);y-=Math.floor(y);const u=f(x),v=f(y),A=P[X]+Y,B=P[X+1]+Y;
+    return L(L(g(P[A],x,y),g(P[B],x-1,y),u),L(g(P[A+1],x,y-1),g(P[B+1],x-1,y-1),u),v)};
+}
+document.querySelectorAll('svg.topo').forEach(svg=>{
+  const W=+(svg.dataset.w||1920),H=+(svg.dataset.h||1080),step=6;
+  const n=Math.ceil(W/step)+2,m=Math.ceil(H/step)+2;
+  const noise=perlin(+svg.dataset.seed||1),fq=+(svg.dataset.freq||0.004);
+  const peaks=JSON.parse(svg.dataset.peaks||'[]');
+  const vals=new Array(n*m);
+  for(let j=0;j<m;j++)for(let i=0;i<n;i++){
+    const x=i*step,y=j*step;let v=0,a=1,f=fq;
+    for(let o=0;o<4;o++){v+=a*noise(x*f+o*17.3,y*f+o*9.1);a*=0.5;f*=2.03}
+    for(const[px,py,rr,amp]of peaks){const d2=(x-px)**2+(y-py)**2;v+=amp*Math.exp(-d2/(rr*rr))}
+    vals[j*n+i]=v;
+  }
+  const [lo,hi]=d3.extent(vals),N=+(svg.dataset.levels||16);
+  const th=d3.range(N).map(k=>lo+(hi-lo)*(k+0.5)/N);
+  const cs=d3.contours().size([n,m]).thresholds(th)(vals);
+  const path=d3.geoPath(d3.geoIdentity().scale(step));
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+  const stroke=svg.dataset.stroke||'#9DBBA5',op=+(svg.dataset.opacity||.3),acc=+(svg.dataset.accent??-1);
+  cs.forEach((c,k)=>{
+    const isAcc=k===acc,isIdx=k%5===0;
+    el('path',{d:path(c),fill:'none',stroke:isAcc?'#E4572E':stroke,'stroke-opacity':isAcc?0.95:op*(isIdx?1.5:1),'stroke-width':isAcc?2.6:(isIdx?1.7:1)},svg);
+  });
+});
+
+/* ---------- 02 route ---------- */
+(()=>{
+  const svg=document.getElementById('route-svg'),wrap=document.getElementById('route-labels');
+  const stops=[
+    ['01','Foundations','Sustainability, CSR, the Triple Bottom Line'],
+    ['02','Meet Patagonia','Founder, mission, values & 50-year timeline'],
+    ['03','CSR in action','Carroll, people-planet-profit, activism'],
+    ['04','The circular model','Worn Wear, repair & “buy less”'],
+    ['05','Radical ownership','Why Earth became the only shareholder'],
+    ['06','Critical lens & lessons','Tensions, results & take-aways'],
+  ];
+  const xs=[260,540,820,1100,1380,1660],ys=[670,610,700,620,710,580];
+  const pts=[[0,760],[120,720],...xs.map((x,i)=>[x,ys[i]]),[1800,530],[1920,510]];
+  const line=d3.line().curve(d3.curveCatmullRom.alpha(.5));
+  el('path',{d:line(pts),fill:'none',stroke:'#D9CCB4','stroke-width':14,'stroke-linecap':'round'},svg);
+  el('path',{d:line(pts),fill:'none',stroke:'#15191A','stroke-width':2.5,'stroke-dasharray':'2 12','stroke-linecap':'round'},svg);
+  // summit flag
+  const g=el('g',{transform:'translate(1800,530)'},svg);
+  el('path',{d:'M0 0 L0 -70',stroke:'#15191A','stroke-width':3},g);
+  el('path',{d:'M0 -70 L46 -56 L0 -42 Z',fill:'#E4572E'},g);
+  xs.forEach((x,i)=>{
+    el('circle',{cx:x,cy:ys[i],r:30,fill:i===0?'#E4572E':'#0E2A22'},svg);
+    const t=el('text',{x,y:ys[i]+7,'text-anchor':'middle','font-family':'DM Mono','font-size':19,fill:'#F4EEE3','font-weight':500},svg);t.textContent=stops[i][0];
+    const lab=html(`<div class="abs" style="left:${x-125}px;top:${ys[i]+56}px;width:250px;text-align:center">
+      <div style="font:600 29px/1.1 'Fraunces';letter-spacing:-.01em">${stops[i][1]}</div>
+      <div style="font:400 18px/1.4 'Inter';color:var(--muted);margin-top:10px">${stops[i][2]}</div></div>`);
+    wrap.appendChild(lab);
+  });
+})();
+
+/* ---------- 04 Carroll pyramid ---------- */
+(()=>{
+  const svg=document.getElementById('carroll');
+  const tiers=[
+    ['Philanthropic','Be a good corporate citizen','Desired by society','#E0A43A','#15191A'],
+    ['Ethical','Do what is right, just & fair','Expected by society','#9DBBA5','#15191A'],
+    ['Legal','Obey the law','Required by society','#2F5E47','#F4EEE3'],
+    ['Economic','Be profitable','Required by society','#0E2A22','#F4EEE3'],
+  ];
+  const top=20,bot=640,cx=410,hwTop=80,hwBot=400,gap=8,h=(bot-top)/4;
+  const hw=y=>hwTop+(hwBot-hwTop)*(y-top)/(bot-top);
+  tiers.forEach((t,i)=>{
+    const y0=top+i*h+(i?gap/2:0),y1=top+(i+1)*h-(i<3?gap/2:0);
+    el('path',{d:`M${cx-hw(y0)} ${y0} L${cx+hw(y0)} ${y0} L${cx+hw(y1)} ${y1} L${cx-hw(y1)} ${y1} Z`,fill:t[3]},svg);
+    const ym=(y0+y1)/2;
+    const a=el('text',{x:cx,y:ym-4,'text-anchor':'middle','font-family':'Fraunces','font-weight':600,'font-size':i===0?30:36,fill:t[4]},svg);a.textContent=t[0];
+    const b=el('text',{x:cx,y:ym+26,'text-anchor':'middle','font-family':'Inter','font-size':i===0?16:19,fill:t[4],'fill-opacity':.85},svg);b.textContent=t[1];
+    const c=el('text',{x:cx+hw(ym)+18,y:ym+6,'font-family':'DM Mono','font-size':13,'letter-spacing':1,fill:'#55615B'},svg);
+  });
+})();
+
+/* ---------- 07 timeline ---------- */
+(()=>{
+  const svg=document.getElementById('tl-svg'),wrap=document.getElementById('tl-labels');
+  const ev=[
+    ['1957','Chouinard Equipment','Yvon forges reusable steel climbing pitons.'],
+    ['1972','Clean climbing','Drops pitons that scar rock for removable chocks.'],
+    ['1973','Patagonia is born','Clothing line launches in Ventura, California.'],
+    ['1985','The 1% pledge','1% of sales to environmental groups — every year.'],
+    ['1993','Recycled fleece','Among the first fleece made from plastic bottles.'],
+    ['1996','Organic cotton','Whole cotton line switches to organic.'],
+    ['2011','“Don’t Buy This Jacket”','Anti-consumerist Black Friday ad; B Corp certified.'],
+    ['2014','Fair Trade','First Fair Trade Certified™ sewn products.'],
+    ['2017','Bears Ears','Sues the U.S. government to protect public land.'],
+    ['2018','New mission','“We’re in business to save our home planet.”'],
+    ['2022','Going purpose','Earth becomes the company\'s only shareholder.'],
+    ['2025','Work in progress','PFAS-free new styles; first full impact report.'],
+  ];
+  const x0=225,x1=1695,yL=640,N=ev.length,dx=(x1-x0)/(N-1);
+  // trail line with gentle wave
+  const pts=d3.range(0,1921,40).map(x=>[x,yL+Math.sin(x/140)*6]);
+  el('path',{d:d3.line().curve(d3.curveBasis)(pts),fill:'none',stroke:'#9DBBA5','stroke-width':2,'stroke-opacity':.6},svg);
+  ev.forEach((e,i)=>{
+    const x=x0+i*dx,up=i%2===0,y=yL+Math.sin(x/140)*6;
+    const key=['1973','2011','2022'].includes(e[0]);
+    el('line',{x1:x,x2:x,y1:y,y2:up?y-70:y+70,stroke:'#9DBBA5','stroke-opacity':.5,'stroke-width':1.5,'stroke-dasharray':'3 5'},svg);
+    el('circle',{cx:x,cy:y,r:key?13:8,fill:key?'#E4572E':'#0E2A22',stroke:key?'#E4572E':'#E0A43A','stroke-width':3},svg);
+    const lab=html(`<div class="abs" style="left:${x-125}px;${up?`bottom:${1080-(y-82)}px`:`top:${y+82}px`};width:250px;text-align:center">
+      <div style="font:600 44px/1 'Fraunces';color:${key?'var(--ember)':'var(--paper)'}">${e[0]}</div>
+      <div style="font:600 19px/1.25 'Inter';margin-top:10px">${e[1]}</div>
+      <div style="font:400 16px/1.4 'Inter';margin-top:6px;color:rgba(244,238,227,.7)">${e[2]}</div></div>`);
+    wrap.appendChild(lab);
+  });
+})();
+
+/* ---------- 08 flip rows ---------- */
+(()=>{
+  const rows=[
+    ['Philanthropic','Give back to society','1% of sales since 1985 · $240M+ in environmental grants · since 2022 all surplus profit goes to Holdfast','#E0A43A','#15191A'],
+    ['Ethical','Do what\'s right — beyond the law','Organic cotton (1996) · Fair Trade sewing (2014) · migrant-worker standards (2014) · PFAS phased out of new styles','#9DBBA5','#15191A'],
+    ['Legal','Obey the law','Chose benefit-corporation status (2012) so purpose is legally protected — and went to court to defend public lands (2017)','#2F5E47','#F4EEE3'],
+    ['Economic','Be profitable','≈$1.5B revenue — but private ownership means no quarterly-growth pressure. Profit is the means, not the end.','#0E2A22','#F4EEE3'],
+  ];
+  const wrap=document.getElementById('flip-rows');
+  wrap.appendChild(html(`<div style="display:grid;grid-template-columns:230px 1fr;gap:0 30px;font:500 14px 'DM Mono';letter-spacing:.16em;color:var(--muted);padding:0 0 14px 0"><span>CARROLL LAYER</span><span>WHAT PATAGONIA DOES</span></div>`));
+  rows.forEach(r=>wrap.appendChild(html(`<div style="display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:center;padding:20px 0;border-top:1.5px solid rgba(21,25,26,.12)">
+    <div style="background:${r[3]};color:${r[4]};border-radius:14px;padding:16px 20px"><div style="font:600 27px/1 'Fraunces'">${r[0]}</div><div style="font:400 15px/1.3 'Inter';margin-top:6px;opacity:.85">${r[1]}</div></div>
+    <div style="font:400 22px/1.45 'Inter'">${r[2]}</div></div>`)));
+})();
+
+/* ---------- 11 circular loop ---------- */
+(()=>{
+  const svg=document.getElementById('loop');
+  const cx=500,cy=460,R=232;
+  el('circle',{cx,cy,r:R,fill:'none',stroke:'#D9CCB4','stroke-width':22},svg);
+  const nodes=[
+    ['Reduce','Buy less, buy better: gear built to last years, not seasons.',-90],
+    ['Repair','Repair guides, mobile repair tours and a dedicated repair centre.',0],
+    ['Reuse','Trade in used gear for credit; resold via Worn Wear (2017).',90],
+    ['Recycle','Worn-out gear taken back and remade into new material.',180],
+  ];
+  // arrows between nodes
+  nodes.forEach((n,i)=>{
+    const a0=(n[2]+16)*Math.PI/180,a1=(n[2]+74)*Math.PI/180;
+    const p0=[cx+R*Math.cos(a0),cy+R*Math.sin(a0)],p1=[cx+R*Math.cos(a1),cy+R*Math.sin(a1)];
+    el('path',{d:`M${p0[0]} ${p0[1]} A ${R} ${R} 0 0 1 ${p1[0]} ${p1[1]}`,fill:'none',stroke:'#2F5E47','stroke-width':3.5,'marker-end':'url(#arrowM)'},svg);
+  });
+  // center
+  el('circle',{cx,cy,r:140,fill:'#0E2A22'},svg);
+  const t1=el('text',{x:cx,y:cy-30,'text-anchor':'middle','font-family':'DM Mono','font-size':15,'letter-spacing':3,fill:'#E0A43A'},svg);t1.textContent='5TH R';
+  const t2=el('text',{x:cx,y:cy+18,'text-anchor':'middle','font-family':'Fraunces','font-style':'italic','font-size':44,fill:'#F4EEE3'},svg);t2.textContent='Reimagine';
+  const lines=['take only what','nature can replace'];
+  lines.forEach((l,i)=>{const t=el('text',{x:cx,y:cy+56+i*24,'text-anchor':'middle','font-family':'Inter','font-size':18,fill:'#F4EEE3','fill-opacity':.75},svg);t.textContent=l});
+  // node cards via foreignObject
+  nodes.forEach((n,i)=>{
+    const a=n[2]*Math.PI/180,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+    el('circle',{cx:x,cy:y,r:16,fill:i===1?'#E4572E':'#F4EEE3',stroke:'#0E2A22','stroke-width':3},svg);
+    const w=244,h=164;let fx=x-w/2,fy=y-h/2;
+    if(n[2]===-90){fy=y-h-26} if(n[2]===90){fy=y+26} if(n[2]===0){fx=Math.min(x+24,1000-w)} if(n[2]===180){fx=Math.max(x-w-24,0)}
+    if(n[2]===0||n[2]===180){fy=y-h/2}
+    const fo=el('foreignObject',{x:fx,y:fy,width:w,height:h},svg);
+    const d=document.createElement('div');
+    d.style.cssText=`background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 18px;height:${h}px;box-sizing:border-box`;
+    d.innerHTML=`<div style="font:600 30px/1 'Fraunces'">${n[0]}</div><div style="font:400 16.5px/1.38 'Inter';color:var(--muted);margin-top:8px">${n[1]}</div>`;
+    fo.appendChild(d);
+  });
+})();
+
+/* ---------- 14 ownership arrows ---------- */
+(()=>{
+  const svg=document.getElementById('own-svg');
+  const arrow=(d,label,lx,ly,col='#15191A',mk='arrowI',anchor='middle')=>{
+    el('path',{d,fill:'none',stroke:col,'stroke-width':2.5,'marker-end':`url(#${mk})`},svg);
+    if(label){const t=el('text',{x:lx,y:ly,'text-anchor':anchor,'font-family':'Caveat','font-weight':700,'font-size':30,fill:col},svg);t.textContent=label}
+  };
+  arrow('M515 540 C 590 540, 620 470, 690 470','gave it all away',590,455,'#B8401C','arrowE');
+  arrow('M515 620 C 590 620, 620 700, 690 700','',0,0,'#B8401C','arrowE');
+  arrow('M1228 470 C 1310 470, 1330 520, 1400 540','votes & values',1318,462);
+  arrow('M1400 640 C 1330 660, 1310 700, 1230 700','profits ($)',1318,734);
+})();
+
+/* ---------- 15 stakeholders ---------- */
+(()=>{
+  const svg=document.getElementById('stake-svg'),wrap=document.getElementById('stake-cards');
+  const cx=1270,cy=600;
+  const st=[
+    ['Employees','Flexible work, on-site child care, training & bail support for peaceful environmental protest.',-90],
+    ['Customers','Ironclad Guarantee, Worn Wear, honest “buy less” messaging.',-30],
+    ['Supply-chain workers','Fair Trade premiums, migrant-worker standards, factory audits.',30],
+    ['Communities & NGOs','1% for the Planet grants, Action Works, local activism.',90],
+    ['Government & industry','Lawsuits & advocacy for public lands; co-founded the Sustainable Apparel Coalition.',150],
+    ['The planet (owner)','Holdfast Collective receives the profits that aren\'t reinvested.',210],
+  ];
+  const rx=440,ry=325;
+  // rings
+  [120,220,320].forEach((r,i)=>el('ellipse',{cx,cy,rx:r*1.35,ry:r,fill:'none',stroke:'#D9CCB4','stroke-width':1.5,'stroke-dasharray':i===2?'4 8':'0'},svg));
+  st.forEach((s,i)=>{
+    const a=s[2]*Math.PI/180,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+    el('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:i===5?'#E4572E':'#9DBBA5','stroke-width':i===5?3:2},svg);
+    const w=330,h=148;
+    const owner=i===5;
+    const c=html(`<div class="abs" style="left:${x-w/2}px;top:${y-h/2}px;width:${w}px;height:${h}px;background:${owner?'var(--ember)':'var(--paper)'};color:${owner?'var(--paper)':'var(--ink)'};border-radius:18px;padding:18px 22px;box-shadow:0 0 0 1.5px ${owner?'var(--ember)':'rgba(21,25,26,.15)'}">
+      <div style="font:600 25px/1.1 'Fraunces'">${s[0]}</div>
+      <div style="font:400 16.5px/1.38 'Inter';margin-top:8px;opacity:${owner?.95:.75}">${s[1]}</div></div>`);
+    wrap.appendChild(c);
+  });
+  wrap.appendChild(html(`<div class="abs" style="left:${cx-105}px;top:${cy-105}px;width:210px;height:210px;border-radius:50%;background:var(--forest);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+    <div style="font:600 34px/1 'Fraunces'">Patagonia</div><div class="mono" style="font-size:12px;letter-spacing:.2em;margin-top:10px;color:var(--ochre)">B CORP · EST. 1973</div></div>`));
+})();
+
+/* ---------- 16 SDGs ---------- */
+(()=>{
+  const d=[
+    ['08','Decent work &amp; economic growth','Fair Trade Certified™ sewing; migrant-worker employment standards across the supply chain.'],
+    ['12','Responsible consumption &amp; production','Worn Wear repair &amp; resale, durable design, recycled and organic materials.'],
+    ['13','Climate action','Net-zero target for 2040; pledge to cut supply-chain emissions 55%; Holdfast climate grants.'],
+    ['14','Life below water','Hat brims from recycled fishing nets (NetPlus®); funded research on microfibre shedding.'],
+    ['15','Life on land','Regenerative Organic Certified™ cotton; campaigns to protect public lands and rivers.'],
+    ['17','Partnerships for the goals','Co-founded 1% for the Planet, the Sustainable Apparel Coalition and the Regenerative Organic Alliance.'],
+  ];
+  const tones=['#E0A43A','#2F5E47','#0E2A22','#4E8DA3','#9DBBA5','#E4572E'];
+  const ink=['#15191A','#F4EEE3','#F4EEE3','#F4EEE3','#15191A','#F4EEE3'];
+  const g=document.getElementById('sdg-grid');
+  d.forEach((s,i)=>g.appendChild(html(`<div style="display:flex;gap:24px;background:var(--bone);border-radius:20px;padding:26px;height:282px">
+    <div style="flex:0 0 120px;height:120px;border-radius:14px;background:${tones[i]};color:${ink[i]};display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px">
+      <span class="mono" style="font-size:13px;letter-spacing:.16em;opacity:.85">SDG</span><span style="font:600 58px/0.9 'Fraunces'">${s[0]}</span></div>
+    <div><div style="font:600 27px/1.12 'Fraunces'">${s[1]}</div><div style="font:400 19px/1.45 'Inter';color:var(--muted);margin-top:12px">${s[2]}</div></div></div>`)));
+})();
+
+/* ---------- 17 critical lens ---------- */
+(()=>{
+  const d=[
+    ['The growth paradox','“Don\'t buy this jacket” — yet the company has grown for 50 years. Every new jacket, however green, still has a footprint.'],
+    ['Emissions still rising','FY25 emissions sit ≈19% above the 2017 baseline. 95% come from the supply chain; the 2025 carbon-neutral ambition became net zero by 2040.'],
+    ['Plastic is still plastic','Even recycled polyester and nylon are fossil-based and shed microfibres. Only ≈6% of synthetics came from waste sources vs. a 50% goal.'],
+    ['Supply-chain blind spots','Audits from 2011 found migrant workers in Taiwanese tier-2 mills paying excessive recruitment fees — fixed by new standards in 2014.'],
+    ['Questions over 2022','Critics note Holdfast, a 501(c)(4), can fund political advocacy, and the structure avoided most capital-gains & estate tax.'],
+    ['Price &amp; access','Premium prices make “buy better, buy less” easiest for the affluent — a limit on how far the model scales.'],
+  ];
+  const g=document.getElementById('crit-grid');
+  d.forEach((s,i)=>g.appendChild(html(`<div style="border:1.5px solid rgba(244,238,227,.22);border-radius:20px;padding:30px 32px;height:300px;position:relative">
+    <div style="display:flex;align-items:center;gap:14px"><span class="mono" style="font-size:14px;letter-spacing:.16em;color:var(--ember)">TENSION ${String(i+1).padStart(2,'0')}</span><span style="flex:1;height:1.5px;background:rgba(244,238,227,.15)"></span></div>
+    <div style="font:600 32px/1.1 'Fraunces';margin-top:16px">${s[0]}</div>
+    <div style="font:400 20.5px/1.48 'Inter';margin-top:14px;color:rgba(244,238,227,.8)">${s[1]}</div></div>`)));
+})();
+
+/* ---------- 18 goal vs result bullets ---------- */
+(()=>{
+  const d=[
+    ['New styles made without intentionally added PFAS',100,100,'Goal met · from Spring 2025'],
+    ['Fabrics &amp; trims made from preferred materials',84,100,'Short by 16 points'],
+    ['Synthetics sourced from waste (secondary) materials',6,50,'Short by ≈44 points'],
+  ];
+  const g=document.getElementById('bullets');
+  const W=1000;
+  d.forEach(r=>g.appendChild(html(`<div style="margin-bottom:38px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:500 24px/1.3 'Inter'">${r[0]}</span></div>
+    <div style="position:relative;height:46px;margin-top:14px">
+      <div style="position:absolute;inset:0;background:var(--bone);border-radius:6px"></div>
+      <div style="position:absolute;left:0;top:0;bottom:0;width:${r[1]}%;background:var(--moss);border-radius:6px 4px 4px 6px"></div>
+      <div style="position:absolute;left:calc(${r[2]}% - 1.5px);top:-8px;bottom:-8px;width:3px;background:var(--ink)"></div>
+    </div>
+    <div style="display:flex;gap:26px;margin-top:12px;align-items:baseline">
+      <span style="font:600 40px/1 'Fraunces'">${r[1]===6?'≈6':r[1]}%</span>
+      <span class="mono" style="font-size:15px;letter-spacing:.08em;color:var(--muted)">GOAL ${r[2]}% · ${r[3].toUpperCase()}</span></div>
+  </div>`)));
+})();
+
+/* ---------- 19 lessons ---------- */
+(()=>{
+  const d=[
+    ['Make purpose structural','Mission, legal form and ownership all point the same way — that is what makes the claims believable.'],
+    ['Design out harm first','Better materials, durability and repair cut impact at the source — before any offset or ad campaign.'],
+    ['Tell the uncomfortable truth','Publishing supply-chain maps and missed targets builds more trust than polished green claims.'],
+    ['Let marketing serve the mission','“Don\'t Buy This Jacket” worked because it matched what the company actually did.'],
+    ['Treat stakeholders as owners','Workers, communities and nature are planned for — not just managed as risks.'],
+    ['Measure, disclose, iterate','Sustainability is a journey: set bold targets, report honestly, and turn misses into the next plan.'],
+  ];
+  const g=document.getElementById('lesson-grid');
+  d.forEach((s,i)=>g.appendChild(html(`<div class="card" style="height:292px;position:relative;overflow:hidden">
+    <div style="position:absolute;right:20px;top:-14px;font:900 150px/1 'Fraunces';color:var(--bone)">${i+1}</div>
+    <div style="position:relative"><div class="mono" style="font-size:14px;letter-spacing:.18em;color:var(--ember-d)">LESSON ${String(i+1).padStart(2,'0')}</div>
+    <div style="font:600 33px/1.1 'Fraunces';margin-top:18px;width:420px">${s[0]}</div>
+    <div style="font:400 20px/1.45 'Inter';color:var(--muted);margin-top:14px">${s[1]}</div></div></div>`)));
+})();
+
+/* ---------- 20 questions ---------- */
+(()=>{
+  const q=[
+    'Can a company that keeps growing its sales ever be truly sustainable?',
+    'Was “Don\'t Buy This Jacket” genuine anti-consumerism — or brilliant marketing?',
+    'Could Patagonia\'s model work for a listed company with public shareholders?',
+    'Is giving the company to a trust a blueprint for others — or a one-off only a founder can make?',
+  ];
+  const g=document.getElementById('q-list');
+  q.forEach((s,i)=>g.appendChild(html(`<div style="display:flex;gap:36px;padding:44px 0;border-top:2px solid ${i?'rgba(21,25,26,.12)':'var(--ink)'}">
+    <span style="font:400 italic 64px/0.9 'Fraunces';color:var(--ember-d);width:70px">${i+1}</span>
+    <span style="font:500 37px/1.28 'Fraunces';letter-spacing:-.01em">${s}</span></div>`)));
+})();
+
+/* ---------- 22 references ---------- */
+(()=>{
+  const r=[
+    'Bloomberg (2013, Aug 28). <i>Patagonia\'s “buy less” plea spurs more buying.</i>',
+    'Carroll, A. B. (1991). The pyramid of corporate social responsibility. <i>Business Horizons, 34</i>(4), 39–48.',
+    'Chouinard, Y. (2005; 2016). <i>Let My People Go Surfing: The Education of a Reluctant Businessman.</i> Penguin.',
+    'Elkington, J. (1994). Towards the sustainable corporation. <i>California Management Review, 36</i>(2), 90–100.',
+    'Ellen MacArthur Foundation (2017). <i>A New Textiles Economy: Redesigning Fashion\'s Future.</i>',
+    'FashionUnited (2025, Nov 13). Patagonia publishes first impact report: “We are still a work in progress.”',
+    'Freeman, R. E. (1984). <i>Strategic Management: A Stakeholder Approach.</i> Pitman.',
+    'Gelles, D. (2022, Sep 14). Billionaire no more: Patagonia founder gives away the company. <i>The New York Times.</i>',
+    'Inside Philanthropy (2024, Feb 27). How the head of Holdfast Collective is giving away Patagonia\'s profits.',
+    'Patagonia (2011, Nov 25). “Don\'t Buy This Jacket” advertisement. <i>The New York Times.</i>',
+    'Patagonia (2022). Earth is now our only shareholder. patagonia.com/ownership',
+    'Patagonia (2025). Progress report / Our footprint (FY25 data). patagonia.com',
+    'Supply Chain Brain (2018). Inside Patagonia\'s operation to keep clothing out of landfills.',
+    'Trellis (2025). Patagonia\'s comprehensive plan to counter rising emissions.',
+    'UNEP (2023). <i>Sustainability and Circularity in the Textile Value Chain: A Global Roadmap.</i>',
+    'World Commission on Environment and Development (1987). <i>Our Common Future.</i> Oxford University Press.',
+  ];
+  const g=document.getElementById('refs');
+  r.forEach(s=>g.appendChild(html(`<p style="break-inside:avoid;margin:0 0 22px;padding-left:30px;text-indent:-30px">${s}</p>`)));
+})();
+document.documentElement.dataset.ready='1';
+</script>
+</body>
+</html>
