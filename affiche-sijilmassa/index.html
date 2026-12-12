@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1000">
+<title>سجلماسة كارافانز — على خُطى القوافل</title>
+<style>
+  @font-face { font-family: 'Aref Ruqaa'; src: url(fonts/ArefRuqaa-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: 'Reem Kufi'; src: url(fonts/ReemKufi-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: 'Reem Kufi'; src: url(fonts/ReemKufi-SemiBold.ttf); font-weight: 600; }
+  @font-face { font-family: 'Cinzel'; src: url(fonts/Cinzel-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: 'Cinzel'; src: url(fonts/Cinzel-SemiBold.ttf); font-weight: 600; }
+  @font-face { font-family: 'Instrument Serif'; src: url(fonts/InstrumentSerif-Italic.ttf); font-style: italic; }
+
+  :root {
+    --cream: #f7e8ca;
+    --gold: #e8b862;
+    --ink: #130b0f;
+  }
+  @page { size: 1000px 1414px; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #0b0709; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @media print { .grain { display: none; } }
+
+  .poster {
+    position: relative;
+    width: 1000px;
+    height: 1414px;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  /* ---------- image layer (illustration, or the real photo) ---------- */
+  .scene, .photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .photo { object-fit: cover; object-position: center 62%; display: none; }
+  .has-photo .photo { display: block; }
+  .has-photo .scene { display: none; }
+
+  .veil { position: absolute; left: 0; right: 0; pointer-events: none; }
+  .veil.top { top: 0; height: 620px; background: linear-gradient(180deg, rgba(12,7,16,.78) 0%, rgba(12,7,16,.45) 45%, rgba(12,7,16,0) 100%); display: none; }
+  .has-photo .veil.top { display: block; }
+  .veil.bottom { bottom: 0; height: 330px; background: linear-gradient(0deg, rgba(14,8,11,.92) 0%, rgba(14,8,11,.6) 45%, rgba(14,8,11,0) 100%); }
+
+  .frame {
+    position: absolute; inset: 26px;
+    border: 1px solid rgba(247,232,202,.30);
+    pointer-events: none;
+  }
+
+  /* ---------- typography ---------- */
+  .block { position: absolute; left: 0; right: 0; text-align: center; }
+
+  .brand { top: 66px; }
+  .brand svg { display: block; margin: 0 auto 14px; }
+  .brand .ar {
+    font-family: 'Reem Kufi'; font-weight: 600;
+    font-size: 29px; line-height: 1; letter-spacing: 0;
+    color: var(--cream);
+  }
+  .brand .lat {
+    margin-top: 13px;
+    font-family: 'Cinzel'; font-weight: 600;
+    font-size: 12.5px; line-height: 1;
+    letter-spacing: .46em; padding-left: .46em; /* optically recentre tracked caps */
+    direction: ltr; color: var(--gold);
+  }
+
+  .headline { top: 284px; }
+  .headline h1 {
+    margin: 0;
+    font-family: 'Aref Ruqaa'; font-weight: 700;
+    font-size: 132px; line-height: 1.12;
+    color: var(--cream);
+    text-shadow: 0 2px 30px rgba(10,5,14,.45);
+  }
+  .rule {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    margin: 20px auto 22px; width: 330px;
+  }
+  .rule i { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(232,184,98,0), rgba(232,184,98,.75)); }
+  .rule i:last-child { background: linear-gradient(270deg, rgba(232,184,98,0), rgba(232,184,98,.75)); }
+  .rule b { width: 7px; height: 7px; transform: rotate(45deg); border: 1px solid var(--gold); }
+  .headline p {
+    margin: 0;
+    font-family: 'Reem Kufi'; font-weight: 400;
+    font-size: 30px; line-height: 1.3;
+    color: rgba(247,232,202,.88);
+  }
+
+  .foot { bottom: 70px; direction: ltr; }
+  .foot .fr {
+    font-family: 'Instrument Serif'; font-style: italic;
+    font-size: 36px; line-height: 1; color: var(--cream);
+  }
+  .foot .place {
+    margin-top: 20px;
+    font-family: 'Cinzel'; font-weight: 400;
+    font-size: 13px; line-height: 1;
+    letter-spacing: .42em; padding-left: .42em;
+    color: var(--gold);
+  }
+  .foot .coord {
+    margin-top: 12px;
+    font-family: 'Cinzel'; font-weight: 400;
+    font-size: 10px; line-height: 1;
+    letter-spacing: .34em; padding-left: .34em;
+    color: rgba(247,232,202,.5);
+  }
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+
+  <svg class="scene" id="scene" viewBox="0 0 1000 1414" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+  <!-- Drop the real photo of the Sijilmassa site next to this file as photo.jpg and it replaces the illustration automatically. -->
+  <img class="photo" src="photo.jpg" alt="" onload="document.body.classList.add('has-photo')" onerror="this.remove()">
+
+  <div class="veil top"></div>
+  <div class="veil bottom"></div>
+  <div class="frame"></div>
+
+  <div class="block brand">
+    <svg width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true">
+      <g fill="none" stroke="#e8b862" stroke-width="1.1">
+        <rect x="-12.5" y="-12.5" width="25" height="25"/>
+        <rect x="-12.5" y="-12.5" width="25" height="25" transform="rotate(45)"/>
+        <circle r="6.2"/>
+      </g>
+      <circle r="1.6" fill="#e8b862"/>
+    </svg>
+    <div class="ar">سجلماسة كارافانز</div>
+    <div class="lat">SIJILMASSA CARAVANS</div>
+  </div>
+
+  <div class="block headline">
+    <h1>على خُطى القوافل</h1>
+    <div class="rule"><i></i><b></b><i></i></div>
+    <p>من سجلماسة… حيث بدأ طريق الذهب</p>
+  </div>
+
+  <div class="block foot">
+    <div class="fr">Sur les traces des caravanes</div>
+    <div class="place">RISSANI · TAFILALET · MAROC</div>
+    <div class="coord">31°17′ N — 4°16′ W</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('scene');
+  const W = 1000, H = 1414;
+
+  // deterministic randomness, so every render is identical
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const rnd = mulberry32(757);
+  const r = (a, b) => a + (b - a) * rnd();
+  const f = n => Math.round(n * 100) / 100;
+
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+
+  // ---------------------------------------------------------------- defs
+  const defs = el('defs', {});
+  defs.innerHTML = `
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1010" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#0f0a1b"/>
+      <stop offset=".24"  stop-color="#1f142c"/>
+      <stop offset=".44"  stop-color="#432036"/>
+      <stop offset=".60"  stop-color="#7b3339"/>
+      <stop offset=".74"  stop-color="#b65334"/>
+      <stop offset=".86"  stop-color="#de853f"/>
+      <stop offset=".95"  stop-color="#f2b05c"/>
+      <stop offset="1"    stop-color="#f9cf86"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="500" cy="905" r="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0"   stop-color="#fff6dc"/>
+      <stop offset=".7"  stop-color="#ffe3a4"/>
+      <stop offset="1"   stop-color="#fbc977"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="500" cy="905" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0"   stop-color="#ffd690" stop-opacity=".62"/>
+      <stop offset=".35" stop-color="#f4a457" stop-opacity=".26"/>
+      <stop offset="1"   stop-color="#f4a457" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="haze" x1="0" y1="860" x2="0" y2="1010" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6b866" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f6b866" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="dune1" x1="0" y1="1005" x2="0" y2="1150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c46a3f"/>
+      <stop offset="1" stop-color="#7c3529"/>
+    </linearGradient>
+    <linearGradient id="dune2" x1="0" y1="1090" x2="0" y2="1260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6d2f27"/>
+      <stop offset="1" stop-color="#3a1a1e"/>
+    </linearGradient>
+    <linearGradient id="dune3" x1="0" y1="1170" x2="0" y2="1414" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2d171c"/>
+      <stop offset="1" stop-color="#120a0e"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .8  0 0 0 .55 0"/>
+    </filter>
+  `;
+
+  // ---------------------------------------------------------------- sky
+  el('rect', { x: 0, y: 0, width: W, height: 1012, fill: 'url(#sky)' });
+
+  // stars: dense at the zenith, thinning toward the warm horizon
+  const stars = el('g', { fill: '#fff4dc' });
+  for (let i = 0; i < 230; i++) {
+    const y = Math.pow(rnd(), 1.7) * 640;
+    const x = r(30, 970);
+    const a = (1 - y / 640) * r(.25, .9);
+    el('circle', { cx: f(x), cy: f(y), r: f(r(.35, 1.15)), opacity: f(a) }, stars);
+  }
+
+  // glow and sun
+  el('rect', { x: 0, y: 300, width: W, height: 712, fill: 'url(#glow)' });
+
+  // astrolabe dial: graduated rings round the sun (a quiet nod to the instruments caravans steered by)
+  const dial = el('g', { fill: 'none', stroke: '#fff1d2' });
+  [205, 232, 300, 384, 480].forEach((rad, i) => {
+    el('circle', { cx: 500, cy: 905, r: rad, 'stroke-width': i === 1 ? .7 : .6, opacity: [.16, .22, .10, .07, .045][i] }, dial);
+  });
+  for (let d = 0; d < 360; d += 2.5) {
+    const a = d * Math.PI / 180;
+    const major = d % 30 === 0, mid = d % 10 === 0;
+    const r1 = 232, r2 = 232 + (major ? 13 : mid ? 7 : 3.5);
+    el('line', {
+      x1: f(500 + r1 * Math.cos(a)), y1: f(905 + r1 * Math.sin(a)),
+      x2: f(500 + r2 * Math.cos(a)), y2: f(905 + r2 * Math.sin(a)),
+      'stroke-width': major ? .8 : .55, opacity: major ? .32 : .18
+    }, dial);
+  }
+
+  el('circle', { cx: 500, cy: 905, r: 160, fill: 'url(#sun)' });
+
+  // distant ranges, softened by haze
+  function ridge(base, amp, step, seedOff) {
+    let d = `M0,${1012} L0,${base}`;
+    for (let x = 0; x <= W; x += step) {
+      const y = base - amp * (0.55 + 0.45 * Math.sin(x / 97 + seedOff) * Math.sin(x / 41 + seedOff * 2)) - r(0, amp * .18);
+      d += ` L${x},${f(y)}`;
+    }
+    return d + ` L${W},1012 Z`;
+  }
+  el('path', { d: ridge(972, 34, 14, 1.3), fill: '#c86a4a', opacity: .42 });
+  el('path', { d: ridge(990, 22, 12, 4.1), fill: '#9b4a40', opacity: .55 });
+  el('rect', { x: 0, y: 860, width: W, height: 152, fill: 'url(#haze)' });
+
+  // ---------------------------------------------------------------- palms of the Ziz oasis
+  function palm(g, x, base, h, lean, color, op) {
+    const tx = x + lean, ty = base - h;
+    const w0 = Math.max(2.2, h * .045), w1 = w0 * .55;
+    const cx = x + lean * .35, cy = base - h * .5;
+    el('path', {
+      d: `M${f(x - w0)},${base} Q${f(cx - w0 * .8)},${f(cy)} ${f(tx - w1)},${f(ty)} L${f(tx + w1)},${f(ty)} Q${f(cx + w0 * .8)},${f(cy)} ${f(x + w0)},${base} Z`,
+      fill: color, opacity: op
+    }, g);
+    const n = 9 + Math.floor(rnd() * 4);
+    for (let i = 0; i < n; i++) {
+      const ang = (-172 + (164 / (n - 1)) * i + r(-6, 6)) * Math.PI / 180;
+      const L = h * r(.30, .44);
+      const droop = L * (0.35 + 0.5 * Math.abs(Math.cos(ang)));
+      const ex = tx + Math.cos(ang) * L, ey = ty + Math.sin(ang) * L * .55 + droop;
+      const mx = tx + Math.cos(ang) * L * .55, my = ty + Math.sin(ang) * L * .75 - L * .08;
+      const nx = -Math.sin(ang), ny = Math.cos(ang), wd = Math.max(1.4, L * .075);
+      el('path', {
+        d: `M${f(tx)},${f(ty)} Q${f(mx + nx * wd)},${f(my + ny * wd)} ${f(ex)},${f(ey)} Q${f(mx - nx * wd)},${f(my - ny * wd)} ${f(tx)},${f(ty)} Z`,
+        fill: color, opacity: op
+      }, g);
+    }
+  }
+  const palmsFar = el('g', {});
+  // the plain the walls stand on, seen against the light
+  el('path', { d: 'M0,1070 L0,1001 C180,998 330,1003 500,1000 C690,997 840,1002 1000,999 L1000,1070 Z', fill: '#4a2629' });
+  el('path', { d: 'M0,1001 C180,998 330,1003 500,1000 C690,997 840,1002 1000,999', fill: 'none', stroke: '#ffcf86', 'stroke-width': .8, opacity: .45 });
+  const palmsNear = el('g', {});
+  for (let i = 0; i < 46; i++) {
+    const x = r(-20, 1020);
+    palm(palmsFar, x, 1000, r(34, 64), r(-6, 6), '#7a3b3c', .7);
+  }
+  const groves = [[-10, 230, 13], [205, 260, 4], [395, 430, 3], [570, 610, 3], [745, 815, 5], [880, 1020, 9]];
+  groves.forEach(([a, b, n]) => {
+    for (let i = 0; i < n; i++) palm(palmsNear, r(a, b), 1004, r(62, 118), r(-9, 9), '#3f1f27', 1);
+  });
+
+  // ---------------------------------------------------------------- the ruins of Sijilmassa (rammed-earth walls and the gate)
+  const P = pts => 'M' + pts.map(p => p.join(',')).join(' L') + ' Z';
+  const walls = [
+    [[-10,1012],[-10,958],[22,952],[34,957],[58,955],[64,941],[68,906],[86,902],[96,905],[112,901],[118,909],[124,907],[128,941],[150,945],[158,953],[188,957],[206,969],[208,1012]],
+    [[250,1012],[252,971],[270,963],[296,961],[304,967],[330,964],[344,951],[360,948],[372,956],[394,958],[410,976],[412,1012]],
+    [[590,1012],[592,963],[610,957],[628,959],[640,946],[652,947],[660,931],[680,927],[700,929],[705,937],[712,935],[717,951],[740,955],[762,969],[764,1012]],
+    [[800,1012],[804,976],[830,969],[858,967],[868,959],[898,956],[908,941],[914,901],[934,897],[956,899],[963,907],[968,936],[986,945],[1010,949],[1010,1012]]
+  ];
+  const gateOuter = [[414,1012],[417,950],[419,880],[423,812],[426,806],[436,809],[446,800],[462,803],[470,796],[490,799],[500,792],[512,797],[530,795],[540,802],[556,800],[566,808],[574,805],[577,812],[580,872],[582,942],[586,1012]];
+  const gateHole = 'M461.8,1012 L461.8,893 A41,41 0 1 1 538.2,893 L538.2,1012 Z';
+  const ruinsD = walls.map(P).join(' ') + ' ' + P(gateOuter) + ' ' + gateHole;
+  // eroded mounds at the foot of the walls
+  const moundsD = 'M0,1012 C40,996 90,994 140,1004 C170,998 200,996 236,1006 L236,1012 Z M300,1012 C340,1000 380,1001 430,1008 L430,1012 Z M560,1012 C610,1002 660,1000 720,1006 C760,999 800,998 840,1007 L840,1012 Z M880,1012 C920,1003 970,1001 1000,1005 L1000,1012 Z';
+
+  const ruins = el('g', {});
+  // rim light: a gold copy nudged upward peeks out along every top edge
+  el('path', { d: ruinsD, fill: '#ffcf86', 'fill-rule': 'evenodd', transform: 'translate(0,-1.6)', opacity: .9 }, ruins);
+  el('path', { d: ruinsD, fill: '#2b1820', 'fill-rule': 'evenodd' }, ruins);
+  el('path', { d: moundsD, fill: '#2b1820' }, ruins);
+  // the pisé courses: faint horizontal lifts of rammed earth
+  const clip = el('clipPath', { id: 'ruinclip' }, defs);
+  el('path', { d: ruinsD, 'clip-rule': 'evenodd' }, clip);
+  const lifts = el('g', { 'clip-path': 'url(#ruinclip)', stroke: '#c2744e', 'stroke-width': .7 }, ruins);
+  for (let y = 1006; y > 790; y -= 11.5) {
+    el('line', { x1: 0, y1: f(y), x2: W, y2: f(y + r(-.6, .6)), opacity: f(.10 + (1006 - y) / 2200) }, lifts);
+  }
+  // putlog holes left by the formwork beams
+  const holes = el('g', { 'clip-path': 'url(#ruinclip)', fill: '#160c12', opacity: .9 }, ruins);
+  for (let y = 983; y > 800; y -= 23) {
+    for (let x = 6 + (y % 2) * 18; x < W; x += 36) {
+      if (rnd() < .55) el('rect', { x: f(x + r(-3, 3)), y: f(y), width: 3.2, height: 2.4 }, holes);
+    }
+  }
+
+  // ---------------------------------------------------------------- dunes
+  function duneD(fn, bottom) {
+    let d = `M0,${bottom} L0,${f(fn(0))}`;
+    for (let x = 5; x <= W; x += 5) d += ` L${x},${f(fn(x))}`;
+    return d + ` L${W},${bottom} Z`;
+  }
+  function crestD(fn) {
+    let d = `M0,${f(fn(0))}`;
+    for (let x = 5; x <= W; x += 5) d += ` L${x},${f(fn(x))}`;
+    return d;
+  }
+  const c1 = x => 1024 + 10 * Math.sin(x / 140 + .8) + 6 * Math.sin(x / 53);
+  const c2 = x => 1098 + 0.00011 * Math.pow(x - 560, 2) + 3.2 * Math.sin(x / 74);
+  const c3 = x => 1240 - 62 * Math.exp(-Math.pow((x - 170) / 250, 2)) - 34 * Math.exp(-Math.pow((x - 830) / 210, 2));
+
+  function ripples(fn, from, to, step, color, op, id) {
+    const cp = el('clipPath', { id }, defs);
+    el('path', { d: duneD(fn, H) }, cp);
+    const g = el('g', { 'clip-path': `url(#${id})`, fill: 'none', stroke: color, 'stroke-width': .7 });
+    for (let k = from; k < to; k += step) {
+      const ph = r(0, 6.28), amp = r(1.2, 3.2);
+      let d = '';
+      for (let x = 0; x <= W; x += 10) {
+        const y = fn(x) + k + amp * Math.sin(x / r(38, 46) + ph);
+        d += (x ? ' L' : 'M') + x + ',' + f(y);
+      }
+      el('path', { d, opacity: f(op * (1 - k / (to * 1.15))) }, g);
+    }
+  }
+
+  el('path', { d: duneD(c1, H), fill: 'url(#dune1)' });
+  el('path', { d: crestD(c1), fill: 'none', stroke: '#ffd08a', 'stroke-width': 1.2, opacity: .65 });
+  ripples(c1, 9, 120, 8, '#ffcf8a', .16, 'rip1');
+
+  el('path', { d: duneD(c2, H), fill: 'url(#dune2)' });
+
+  // ---------------------------------------------------------------- the caravan
+  // dromedary, facing left, feet on y = 80 (local units)
+  const CAMEL = 'M2,22 C4,18 8,15 12,15 L14,11 L16,15 C19,16 21,19 22,23 C24,29 30,33 38,32 C44,22 52,12 60,13 C68,14 74,24 78,30 C84,31 90,33 92,38 C93.6,43 93.8,49 93,55 C92.4,50 91.6,46.5 90,45 C90,52 89,58 88,62 L89,79 L84,80 L83,64 C82,60 81,57 79,55 L77,64 L72,79 L67,79 L72,62 C70,56 66,54 60,54 L46,54 C44,56 43,58 42,60 L44,79 L39,80 L37,62 L34,64 L28,78 L23,78 L30,60 C30,56 28,50 26,46 C22,40 16,34 12,28 C9,27 5,27 3,26 C1,25 1,23 2,22 Z';
+  const CAMEL_B = 'M2,22 C4,18 8,15 12,15 L14,11 L16,15 C19,16 21,19 22,23 C24,29 30,33 38,32 C44,22 52,12 60,13 C68,14 74,24 78,30 C84,31 90,33 92,38 C93.6,43 93.8,49 93,55 C92.4,50 91.6,46.5 90,45 C90,52 89,57 87,61 L82,78 L77,79 L81,62 C81,59 80,57 79,55 L80,64 L83,79 L78,80 L74,63 C70,56 66,54 60,54 L46,54 C44,56 43,58 42,60 L36,77 L31,78 L36,61 L35,63 L40,79 L35,80 L30,62 C30,56 28,50 26,46 C22,40 16,34 12,28 C9,27 5,27 3,26 C1,25 1,23 2,22 Z';
+  // loads and rider, drawn on the hump
+  const PACK = 'M44,20 C46,10 52,6 60,6 C68,6 74,11 76,22 L78,34 C74,37 70,37 68,33 L66,26 L54,26 L52,33 C50,37 45,37 42,34 Z';
+  const RIDER = 'M47,18 C49,12 54,10 60,10 C66,10 71,13 74,19 L70,22 L52,22 Z M55,12 C55,6 56,0 58,-4 C57,-7 57,-11 60,-12.5 C63.5,-13.5 66,-11 65.6,-7.8 C65.4,-6 64.6,-4.8 63.6,-4 C65,0 65.8,6 66,12 L63,12 L62,22 L60,30 L57.4,29.4 L58.6,21 L57,12 Z M64.6,-8.6 C67.4,-7.4 68.4,-4 68.4,1.4 C67.4,-1.2 66,-3.2 63.8,-4.4 Z';
+  // guide on foot, facing left, feet on y = 80; hand at (1,48)
+  const GUIDE = 'M12,21.5 C15.2,21.5 17.2,23.6 17.2,26.8 C17.2,28.6 16.6,30.2 15.6,31.4 C17.6,32.6 18.8,34.6 19.4,37.5 C20.6,45 21.8,55 23.2,62 C23.8,65.5 24.8,68.5 26,71 L17.6,71.2 L20.6,80 L17.4,80.4 L14.2,71.4 L11.4,71.4 L6.8,80.4 L3.6,80 L7.2,71.4 L3.2,71.2 C4.2,63 5.2,54 6,46.5 L1.6,48.6 L0.8,47.2 L5.8,41.6 C6.2,38.6 6.8,35.6 7.8,33.4 C7.2,31.6 7,29.6 7,27.6 C7,24.2 9,21.5 12,21.5 Z M16.6,26.6 C19.8,28 21,31.6 21.2,37 C20,34.4 18.2,32.6 15.6,31.6 Z';
+
+  const caravan = el('g', {});
+  const rim = el('g', { fill: '#ffcf86', transform: 'translate(0,-1.4)', opacity: .85 }, caravan);
+  const body = el('g', { fill: '#1d1015' }, caravan);
+  const ropes = el('g', { fill: 'none', stroke: '#1d1015', 'stroke-width': 1.1 }, caravan);
+
+  function place(d, x, s, extra) {
+    // stand the figure on the dune crest, tilted with the slope
+    const yL = c2(x + 6 * s), yR = c2(x + 86 * s);
+    const ang = Math.atan2(yR - yL, 80 * s) * 180 / Math.PI;
+    const y = Math.max(yL, yR) - 0.5;
+    const t = `translate(${f(x)},${f(y - 80 * s)}) rotate(${f(ang)},${f(40 * s)},${f(80 * s)}) scale(${f(s)})`;
+    [rim, body].forEach(g => {
+      el('path', { d, transform: t }, g);
+      if (extra) el('path', { d: extra, transform: t }, g);
+    });
+    return { x, y, s, ang };
+  }
+
+  const scale = .8;
+  const guideX = 228;
+  const gs = scale * 1.02;
+  const gy = c2(guideX + 12 * gs);
+  [rim, body].forEach(g => el('path', { d: GUIDE, transform: `translate(${guideX},${f(gy - 80 * gs)}) scale(${f(gs)})` }, g));
+  const hand = { x: guideX + 1 * gs, y: gy - 80 * gs + 48 * gs };
+
+  const kinds = [RIDER, PACK, null, PACK, PACK];
+  let prev = null;
+  const placed = [];
+  for (let i = 0; i < 5; i++) {
+    const s = scale * (1 + r(-.035, .035));
+    const x = 262 + i * 96 + r(-4, 4);
+    placed.push(place(i % 2 ? CAMEL_B : CAMEL, x, s, kinds[i]));
+  }
+  // ropes: guide to lead halter, then tail of each camel to the next one's head
+  function sag(x1, y1, x2, y2, k) {
+    const mx = (x1 + x2) / 2, my = Math.max(y1, y2) + k;
+    el('path', { d: `M${f(x1)},${f(y1)} Q${f(mx)},${f(my)} ${f(x2)},${f(y2)}` }, ropes);
+  }
+  const noseOf = p => ({ x: p.x + 3 * p.s, y: p.y - 80 * p.s + 25 * p.s });
+  const tailOf = p => ({ x: p.x + 90 * p.s, y: p.y - 80 * p.s + 40 * p.s });
+  const n0 = noseOf(placed[0]);
+  sag(hand.x, hand.y, n0.x, n0.y, 6);
+  for (let i = 0; i < placed.length - 1; i++) {
+    const a = tailOf(placed[i]), b = noseOf(placed[i + 1]);
+    sag(a.x, a.y, b.x, b.y, 7);
+  }
+
+  // crest light over the caravan ridge
+  el('path', { d: crestD(c2), fill: 'none', stroke: '#ffcf86', 'stroke-width': 1.1, opacity: .5 });
+  ripples(c2, 10, 160, 7, '#f2a86a', .12, 'rip2');
+
+  // ---------------------------------------------------------------- foreground dune
+  el('path', { d: duneD(c3, H), fill: 'url(#dune3)' });
+  el('path', { d: crestD(c3), fill: 'none', stroke: '#f7b877', 'stroke-width': 1, opacity: .32 });
+  ripples(c3, 10, 230, 6.5, '#e79a63', .085, 'rip3');
+
+  // ---------------------------------------------------------------- paper grain
+  el('rect', { x: 0, y: 0, width: W, height: H, filter: 'url(#grain)', opacity: .07, class: 'grain' });
+})();
+</script>
+</body>
+</html>
