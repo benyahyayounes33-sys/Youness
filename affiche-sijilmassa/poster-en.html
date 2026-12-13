@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1000">
+<title>Sijilmassa Caravans — In the Footsteps of the Caravans</title>
+<style>
+  @font-face { font-family: 'Instrument Serif'; src: url(fonts/InstrumentSerif-Regular.ttf); font-style: normal; }
+  @font-face { font-family: 'Instrument Serif'; src: url(fonts/InstrumentSerif-Italic.ttf); font-style: italic; }
+  @font-face { font-family: 'Cinzel'; src: url(fonts/Cinzel-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: 'Cinzel'; src: url(fonts/Cinzel-SemiBold.ttf); font-weight: 600; }
+
+  :root { --cream: #fbf1df; --gold: #e6b665; }
+  @page { size: 1000px 1414px; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #0b0709; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .poster {
+    position: relative; width: 1000px; height: 1414px; overflow: hidden;
+    /* photo of the Sijilmassa ruins, sky extended and ground faded (see poster-en-bg.jpg) */
+    background: #21140e url(poster-en-bg.jpg) center / 1000px 1414px no-repeat;
+    color: var(--cream);
+  }
+  .frame { position: absolute; inset: 26px; border: 1px solid rgba(251,241,223,.34); pointer-events: none; }
+
+  .block { position: absolute; left: 0; right: 0; text-align: center; }
+
+  .brand { top: 64px; }
+  .brand svg { display: block; margin: 0 auto 16px; }
+  .brand .name {
+    font-family: 'Cinzel'; font-weight: 600; font-size: 17px; line-height: 1;
+    letter-spacing: .44em; padding-left: .44em;
+  }
+
+  .headline { top: 178px; }
+  .headline h1 {
+    margin: 0; font-family: 'Instrument Serif'; font-weight: 400;
+    font-size: 116px; line-height: .98; letter-spacing: -.005em;
+    text-shadow: 0 2px 28px rgba(8,22,44,.35);
+  }
+  .headline h1 em { font-style: italic; font-size: .8em; letter-spacing: 0; }
+
+  .foot { top: 1204px; }
+  .foot .sub { font-family: 'Instrument Serif'; font-style: italic; font-size: 34px; line-height: 1.15; }
+  .rule { display: flex; align-items: center; justify-content: center; gap: 14px; width: 300px; margin: 22px auto 22px; }
+  .rule i { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(230,182,101,0), rgba(230,182,101,.8)); }
+  .rule i:last-child { background: linear-gradient(270deg, rgba(230,182,101,0), rgba(230,182,101,.8)); }
+  .rule b { width: 7px; height: 7px; transform: rotate(45deg); border: 1px solid var(--gold); }
+  .foot .place {
+    font-family: 'Cinzel'; font-weight: 400; font-size: 13.5px; line-height: 1;
+    letter-spacing: .42em; padding-left: .42em; color: var(--gold);
+  }
+  .foot .coord {
+    margin-top: 13px; font-family: 'Cinzel'; font-size: 10px; line-height: 1;
+    letter-spacing: .34em; padding-left: .34em; color: rgba(251,241,223,.5);
+  }
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+  <div class="frame"></div>
+
+  <div class="block brand">
+    <svg width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true">
+      <g fill="none" stroke="#e6b665" stroke-width="1.1">
+        <rect x="-12.5" y="-12.5" width="25" height="25"/>
+        <rect x="-12.5" y="-12.5" width="25" height="25" transform="rotate(45)"/>
+        <circle r="6.2"/>
+      </g>
+      <circle r="1.6" fill="#e6b665"/>
+    </svg>
+    <div class="name">SIJILMASSA CARAVANS</div>
+  </div>
+
+  <div class="block headline">
+    <h1>In the Footsteps<br><em>of the</em> Caravans</h1>
+  </div>
+
+  <div class="block foot">
+    <div class="sub">From Sijilmassa, where the Saharan gold road began</div>
+    <div class="rule"><i></i><b></b><i></i></div>
+    <div class="place">RISSANI · TAFILALET · MOROCCO</div>
+    <div class="coord">31°17′ N — 4°16′ W</div>
+  </div>
+</div>
+</body>
+</html>
